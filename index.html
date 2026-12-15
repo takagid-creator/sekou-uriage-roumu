@@ -168,7 +168,7 @@ input.fi:not(#pq):focus,.ft:focus{background-color:var(--cream2);border-color:va
 .fchip.pbtn.hi.on{background:var(--ok);border-color:var(--ok);color:#fff}.fchip.pbtn.lo.on{background:var(--ng);border-color:var(--ng);color:#fff}.fchip.pbtn.on small{color:#fff;opacity:.85}
 .fi.miss,input.fi.miss{background:var(--ngs)!important;border-color:var(--ng)!important}
 .gaih{display:flex;gap:16px;align-items:flex-end;margin-bottom:12px}
-table.histt td{padding:4px 3px}table.histt .fi{min-width:92px}table.histt.mk .fi{min-width:104px}
+table.histt td{padding:4px 3px}.mkpct{font-size:10.5px;color:var(--ink2);margin:2px 0 3px;text-align:right}.mkpct b{color:var(--acc)}table.histt .fi{min-width:92px}table.histt.mk .fi{min-width:104px}
 table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{background:var(--accs)}
 .ytg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
 .ytg span{font-size:11.5px;font-weight:700;color:var(--mute)}
@@ -283,6 +283,18 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .pdfp .pmemo p{margin:2px 0 6px;white-space:pre-wrap;color:#334155;line-height:1.5}
 .pdfp .pct{font-size:10.5px;font-weight:800;color:#0f172a;margin-bottom:2px}.pdfp .pct span{font-size:8.5px;font-weight:500;color:#64748b;margin-left:10px}
 .pdfp .pft{font-size:8px;color:#94a3b8;text-align:right}
+.pdfp.p2{gap:8px}.pdfp.p2 .pft{margin-top:auto;text-align:left;line-height:1.4}
+.pdfp .p2g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pdfp .p2g4{display:grid;grid-template-columns:1fr 1fr 1fr 1.75fr;gap:8px;flex:1;min-height:0}
+.pdfp .p2c{border:1px solid #e2e8f0;border-radius:9px;padding:7px 11px;min-width:0}.pdfp .p2h{font-size:11px;font-weight:800;color:#1e1b4b;margin-bottom:4px;display:flex;align-items:center;gap:8px;border-left:3px solid #4f46e5;padding-left:7px}
+.pdfp .p2h .t{font-size:8.5px;font-weight:500;color:#64748b}.pdfp .p2c ul{margin:0;padding-left:15px;font-size:9.6px;line-height:1.55;color:#1e293b}.pdfp .p2c li{margin:1px 0}
+.pdfp .p2t{width:100%;border-collapse:collapse;font-size:9px}.pdfp .p2t th{background:#eef2ff;color:#312e81;font-weight:700;padding:3px 5px;text-align:right;font-size:8.4px}.pdfp .p2t th.l{text-align:left}
+.pdfp .p2t td{padding:2.6px 5px;text-align:right;border-bottom:1px solid #eef0f6;white-space:nowrap}.pdfp .p2t td.l{text-align:left}.pdfp .p2t td.nm{max-width:230px;overflow:hidden;text-overflow:ellipsis}.pdfp .p2t td.b{font-weight:800}
+.pdfp .p2t td.w{color:#d97706;font-weight:700}.pdfp .p2t td.n{color:#e11d48;font-weight:700}.pdfp .p2e{font-size:9.5px;color:#94a3b8;padding:10px 0}
+.pdfp .chip2{display:inline-block;font-size:8.6px;font-weight:800;padding:1px 7px;border-radius:10px;margin-left:auto}.pdfp .chip2.ok{background:#dcfce7;color:#15803d}.pdfp .chip2.wn{background:#fef3c7;color:#b45309}.pdfp .chip2.ng{background:#ffe4e6;color:#be123c}
+.pdfp .p2t .chip2{margin:0}.pdfp .lab .p2n{display:flex;flex-direction:column;margin:2px 0 3px}.pdfp .lab .p2n b{font-size:20px;font-weight:800;color:#0f172a;line-height:1.1}.pdfp .lab .p2n b small{font-size:11px;color:#64748b;margin-left:2px}
+.pdfp .lab .p2n span{font-size:9px;color:#475569}.pdfp .p2y{font-size:8.8px;color:#475569;background:#f8fafc;border-radius:6px;padding:3px 6px;margin-bottom:4px}.pdfp .p2x{font-size:9.3px;line-height:1.5;color:#1e293b}.pdfp .p2w{font-size:8.8px;color:#64748b;margin-top:3px;line-height:1.45}
+.pdfp .ot .p2n{flex-direction:row;align-items:baseline;gap:10px}.pdfp .k36{margin-top:4px}
+
 .l3t td,.l3t th{padding:6px 6px;font-size:11.5px}.l3t th.g44,.l3t td.g44{background:rgba(91,91,240,.06)}.l3t th.g43,.l3t td.g43{background:rgba(148,163,184,.10)}.l3t td.wn{color:#c27c00;font-weight:700}.l3t td.neg{color:var(--ng);font-weight:700}.l3c .cmh{background:var(--accs)}
 .l3ct{font-size:12.5px;font-weight:800;margin-bottom:4px}.l3ct span{font-size:10.5px;font-weight:500;color:var(--mute);margin-left:8px}
 .l3t thead tr.tgtr td{background:var(--card2,#f6f7fb);color:var(--ink2);font-size:11px;font-weight:600;border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}.l3t thead tr.tgtr td.l{text-align:left}.l3t thead tr.tgtr small{color:var(--mute);font-weight:500}
@@ -452,7 +464,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v58</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v59</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -799,6 +811,7 @@ const PAGES=[
   {id:'gai',name:'外注費',ic:'gai',sub:'外注費（山口設計）まとめ（6.外注費まとめ）'},
   {id:'hist',name:'過去期比較',ic:'hist',sub:'40期〜44期の売上・単価・時間（2-2 売上分析）'},
   {id:'sim',name:'シミュレーション',ic:'sim',sub:'目標と単価・時間の前提から着地を試算'},
+  {h:'レポート'},
   {id:'report',name:'月次レポート',ic:'report',sub:'印刷してそのまま報告に使えるレポート'},
   {id:'mr',name:'マネジメントレビュー',ic:'mr',sub:'期末マネジメントレビュー（43期と同じ構成のA4縦6枚）'},
   {h:'管理'},
@@ -853,6 +866,10 @@ function personSales(name){ // 担当別の月別 出来高・実質計（客先
   return {h,n};
 }
 function rowTotals(r){ const t=[0,0,0,0]; for(let mi=0;mi<12;mi++) r.m[mi].forEach((x,k)=>t[k]+=N(x)); return {h:t[0],amt:t[1],exp:t[2],out:t[3],net:t[1]-t[2]-t[3]}; }
+// 選んでいる月度の列を薄く色付けするグラフ用プラグイン
+const cmBand=mi=>({id:'cmBand',beforeDatasetsDraw(ch){ const x=ch.scales.x, a=ch.chartArea; if(!x||!a||mi==null||mi<0) return; const n=ch.data.labels.length; if(mi>=n) return;
+  const w=n>1?Math.abs(x.getPixelForValue(1)-x.getPixelForValue(0)):a.right-a.left, cx=x.getPixelForValue(mi), ctx=ch.ctx;
+  ctx.save(); ctx.fillStyle='rgba(91,91,240,.12)'; ctx.fillRect(cx-w/2,a.top,w,a.bottom-a.top); ctx.fillStyle='#5b5bf0'; ctx.fillRect(cx-w/2,a.top,w,2.5); ctx.restore(); }});
 const allRows=()=>S.customers.flatMap(c=>c.rows.map((r,i)=>({c,r,i})));
 
 /* ---------- 小さな可視化部品 ---------- */
@@ -1640,7 +1657,7 @@ function vHist(C){
   const per=p=>{ const s=k=>sum(arr(k,p).slice(0,n).map(v=>v||0)); const hd=p<4?N(H.heads[p]):cur.heads;
     const o={heads:hd||null,sales:s('sales'),dk:s('dk'),gen:s('gen'),total:s('total')}; o.unit=div(o.sales,o.dk); o.ps=div(o.sales,o.heads); o.pd=div(o.dk,o.heads); o.pg=div(o.gen,o.heads); return o; };
   const R=P.map((_,p)=>per(p)), last=R[3], now=R[4];
-  const dchip=(a,b)=>{ const r=div(a,b); if(r==null||!a) return ''; const d=(r-1)*100; return ` <span class="chip ${d>=0?'ok':'ng'}" style="font-size:10.5px">${d>=0?'+':''}${d.toFixed(1)}%</span>`; };
+  const dchip=(a,b)=>{ const r=div(a,b); if(r==null||!a) return ''; const d=(r-1)*100; return `<div style="margin-top:3px"><span class="chip ${d>=0?'ok':'ng'}" style="font-size:10.5px">${d>=0?'+':''}${d.toFixed(1)}%</span></div>`; };
   const seg=`<span class="seg"><button class="${mode==='year'?'on':''}" data-ui="hmode=year">年間</button><button class="${mode==='same'?'on':''}" data-ui="hmode=same">同じ期間（9月〜${MONTHS[e-1]}）</button></span>`;
   const plbl=p=>p===4?`44期${mode==='year'&&C.elapsed<12?`<div class="note" style="font-size:10.5px">9月〜${MONTHS[e-1]}の実績</div>`:''}`:P[p];
   let h=`<div class="toolbar">${seg}<span class="sp"></span><span class="note">40〜43期は元Excel「2-2.売上分析」の値（クリーム色の欄で修正できます）。44期は入力データから自動計算。</span></div>
@@ -1654,7 +1671,7 @@ function vHist(C){
   const METS=[['sales','売上'],['unit','時間単価'],['dk','出来高時間'],['gen','一般時間'],['total','総労働時間']];
   const fmtM=v=>met==='sales'||met==='unit'?'¥'+Math.round(v).toLocaleString():fH(v)+'h';
   h+=`<div class="sec">月別の比較 <span class="t2">40期〜44期を重ねて表示</span><span class="sp"></span><span class="seg">${METS.map(([k,l])=>`<button class="${met===k?'on':''}" data-ui="hmet=${k}">${l}</button>`).join('')}</span></div>
-  <div class="card"><div class="chartc">${chart('cH3',{type:'line',data:{labels:MONTHS,datasets:P.map((p,pi)=>({label:p,data:arr(met,pi).map(v=>v==null?null:(met==='sales'?v/1e4:v)),borderColor:COL[pi],backgroundColor:COL[pi],borderWidth:pi===4?3.2:1.8,pointRadius:pi===4?4:2,tension:.3,spanGaps:false}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${met==='sales'?Math.round(c.parsed.y).toLocaleString()+'万円':fmtM(c.parsed.y)}`}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>met==='sales'?v.toLocaleString()+'万':met==='unit'?'¥'+v.toLocaleString():v}}}}})}</div>
+  <div class="card"><div class="chartc">${chart('cH3',{type:'line',data:{labels:MONTHS,datasets:P.map((p,pi)=>({label:p,data:arr(met,pi).map(v=>v==null?null:(met==='sales'?v/1e4:v)),borderColor:COL[pi],backgroundColor:COL[pi],borderWidth:pi===4?3.2:1.8,pointRadius:pi===4?4:2,tension:.3,spanGaps:false}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${met==='sales'?Math.round(c.parsed.y).toLocaleString()+'万円':fmtM(c.parsed.y)}`}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>met==='sales'?v.toLocaleString()+'万':met==='unit'?'¥'+v.toLocaleString():v}}}},plugins:[cmBand(UI.cm)]})}</div>
   <div class="tw" style="margin-top:12px"><table class="t histt"><thead><tr><th class="l">期</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}<th>合計</th></tr></thead><tbody>
   ${P.map((p,pi)=>{ const a=arr(met,pi), tot=met==='unit'?div(sum(arr('sales',pi).map(v=>v||0)),sum(arr('dk',pi).map(v=>v||0))):sum(a.map(v=>v||0));
     return `<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b></td>${MONTHS.map((_,mi)=>`<td>${pi<4?inp(`hm:${met}:${pi}:${mi}`,()=>H[met][pi][mi],v=>H[met][pi][mi]=v,{sm:true,yen:met==='sales'||met==='unit'}):(a[mi]==null?'':(met==='sales'||met==='unit'?fY(a[mi]):fH(a[mi])))}</td>`).join('')}<td><b>${met==='sales'||met==='unit'?yen(tot):fH(tot)}</b></td></tr>`; }).join('')}
@@ -1664,9 +1681,14 @@ function vHist(C){
   const mkS=pi=>pi<4?H.makerSales[pi].map(v=>isBlank(v)?null:N(v)):mk44S;
   const mkU=pi=>pi<4?H.makerUnit[pi].map(v=>isBlank(v)?null:N(v)):mk44S.map((s,j)=>div(s,mk44H[j]));
   h+=`<div class="sec">客先（メーカー）別 <span class="t2">年間の売上と単価（44期は${MONTHS[0]}〜${MONTHS[e-1]}の実績）</span></div>
-  <div class="grid g2"><div class="card"><h3>客先別 売上構成</h3><div class="chartc">${chart('cH4',{type:'bar',data:{labels:P,datasets:MAKER_IDS.map((id,j)=>({label:MAKER_LB[j],data:P.map((_,pi)=>(mkS(pi)[j]||0)/1e4),backgroundColor:CUST_COL[id]||'#94a3b8',stack:'m'}))},options:{maintainAspectRatio:false,plugins:{barVal:{digits:0},legend:{labels:{usePointStyle:true,boxWidth:8,font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${Math.round(c.parsed.y).toLocaleString()}万円`}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{callback:v=>v.toLocaleString()+'万'}}}}})}</div></div>
+  <div class="grid g2"><div class="card"><h3>客先別 売上構成</h3><div class="chartc">${chart('cH4',{type:'bar',data:{labels:P,datasets:MAKER_IDS.map((id,j)=>({label:MAKER_LB[j],data:P.map((_,pi)=>(mkS(pi)[j]||0)/1e4),backgroundColor:CUST_COL[id]||'#94a3b8',stack:'m'}))},options:{maintainAspectRatio:false,plugins:{barVal:{digits:0},legend:{labels:{usePointStyle:true,boxWidth:8,font:{size:11}}},tooltip:{callbacks:{label:c=>{ const tot=sum(c.chart.data.datasets.map(d=>+d.data[c.dataIndex]||0)); return `${c.dataset.label}：${Math.round(c.parsed.y).toLocaleString()}万円（${tot?(c.parsed.y/tot*100).toFixed(1):'0.0'}%）`; }}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{callback:v=>v.toLocaleString()+'万'}}}},
+    plugins:[{id:'mkPct',afterDatasetsDraw(ch){ const ctx=ch.ctx, n=ch.data.labels.length; ctx.save(); ctx.font='700 10px Inter,"Noto Sans JP",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#fff';
+      for(let k=0;k<n;k++){ const tot=sum(ch.data.datasets.map(d=>+d.data[k]||0)); if(!tot) continue;
+        ch.data.datasets.forEach((d,i)=>{ const v=+d.data[k]||0, el=ch.getDatasetMeta(i).data[k]; if(!v||!el||!ch.isDatasetVisible(i)) return; const hgt=Math.abs(el.base-el.y); if(hgt<13) return; ctx.fillText((v/tot*100).toFixed(1)+'%',el.x,(el.y+el.base)/2); }); }
+      ctx.restore(); }}]})}</div></div>
   <div class="card" style="padding:6px 8px"><div class="tw"><table class="t histt mk"><thead><tr><th class="l">期</th>${MAKER_LB.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>
-  ${P.map((p,pi)=>`<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b><div class="note" style="font-size:10.5px">売上／単価</div></td>${MAKER_IDS.map((_,j)=>`<td>${pi<4?inp(`hs:${pi}:${j}`,()=>H.makerSales[pi][j],v=>H.makerSales[pi][j]=v,{sm:true,yen:true})+'<div style="height:4px"></div>'+inp(`hu:${pi}:${j}`,()=>H.makerUnit[pi][j],v=>H.makerUnit[pi][j]=v,{sm:true,yen:true}):`${mkS(pi)[j]?yen(mkS(pi)[j]):'—'}<div class="note">${mkU(pi)[j]?yen(mkU(pi)[j]):''}</div>`}</td>`).join('')}</tr>`).join('')}
+  ${P.map((p,pi)=>`<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b><div class="note" style="font-size:10.5px">売上／構成比／単価</div></td>${MAKER_IDS.map((_,j)=>{ const tt=sum(mkS(pi).map(v=>v||0)), sh=tt&&mkS(pi)[j]?`<div class="mkpct">構成比 <b>${(mkS(pi)[j]/tt*100).toFixed(1)}%</b></div>`:'<div class="mkpct">&nbsp;</div>';
+      return `<td>${pi<4?inp(`hs:${pi}:${j}`,()=>H.makerSales[pi][j],v=>H.makerSales[pi][j]=v,{sm:true,yen:true})+sh+inp(`hu:${pi}:${j}`,()=>H.makerUnit[pi][j],v=>H.makerUnit[pi][j]=v,{sm:true,yen:true}):`${mkS(pi)[j]?yen(mkS(pi)[j]):'—'}${sh}<div class="note">${mkU(pi)[j]?yen(mkU(pi)[j]):''}</div>`}</td>`; }).join('')}</tr>`).join('')}
   </tbody></table></div></div></div>`;
   // 外注
   const g44=gaiCalc().T;
@@ -1721,6 +1743,88 @@ function pdfChart(cv,key,C){
       ctx.font='600 8.5px Inter,"Noto Sans JP",sans-serif'; ctx.fillStyle='#e11d48'; ctx.textBaseline='top'; ch.getDatasetMeta(2).data.forEach((p,i)=>{ ctx.fillText(tgt[i].toFixed(1)+'%',p.x,p.y+(act[i]!=null&&act[i]<tgt[i]?12:5)); });
       ctx.restore(); }}]});
 }
+/* ---------- 月次レポート 2枚目（考察） ---------- */
+function rep2Data(key,C){
+  const s=C.sales[key], cm=UI.cm, e=Math.max(C.elapsed,1), st=S.settings, days=st.workDays.map(x=>+x||0), totalDays=sum(days)||1, hpd=+st.hoursPerDay||8, P1=st.paramFirst, LT=st.laborTgt||{total:197,dk:170.6,gen:20,ot:35};
+  const inG=(name,mi)=>{ const g=grp(name,mi); return key==='all'?(g==='A'||g==='B'):g===key; };
+  const tgtOf=(m,mi)=>{ const ci=CATS.indexOf(m.cat), useP=ci>=0&&(N(P1.overtime[ci])||N(P1.general[ci])||N(P1.paid[ci]));
+    if(useP){ const ot=N(P1.overtime[ci]), gen=N(P1.general[ci]), tot=days[mi]*hpd+ot; return {tot,dk:tot-N(P1.paid[ci])*8-gen,gen,ot}; }
+    return {tot:N(LT.total),dk:N(LT.dk),gen:N(LT.gen),ot:N(LT.ot)}; };
+  const lab=mi=>{ const o={n:0,act:{tot:0,dk:0,gen:0,ot:0},tgt:{tot:0,dk:0,gen:0,ot:0},per:[]};
+    for(const m of S.members){ if(!inG(m.name,mi)) continue; const L=C.labor[m.name], t=tgtOf(m,mi); o.n++;
+      const a={tot:N(L.total[mi]),dk:N(L.dk[mi]),gen:N(L.gen[mi]),ot:N(L.ot[mi])};
+      for(const k of ['tot','dk','gen','ot']){ o.act[k]+=a[k]; o.tgt[k]+=t[k]; } o.per.push({m,a,t}); }
+    return o; };
+  const month=lab(cm), ytd={n:month.n,act:{tot:0,dk:0,gen:0,ot:0},tgt:{tot:0,dk:0,gen:0,ot:0}};
+  for(let mi=0;mi<=cm;mi++){ const x=lab(mi); for(const k of ['tot','dk','gen','ot']){ ytd.act[k]+=x.act[k]; ytd.tgt[k]+=x.tgt[k]; } }
+  // 案件の単価（その月度・SC除く・出来高3h以上）
+  const pj=[]; for(const c of S.customers){ if(c.kind==='sc') continue; for(const r of c.rows){ const h=N(r.m[cm][0]); if(h<3||!inG(r.tanto,cm)) continue; const net=rowNet(r,cm); pj.push({c,r,h,net,u:net/h}); } }
+  const hi=[...pj].sort((a,b)=>b.u-a.u).slice(0,5), hiS=new Set(hi), lo=pj.filter(x=>!hiS.has(x)).sort((a,b)=>a.u-b.u).slice(0,5);
+  // 36協定（協定年度は11月度から。overtime[0]=前年度、[1]=今年度）
+  const y=cm<2?0:1, pos=cm<2?10+cm:cm-2, k36=[];
+  for(const x of month.per){ const o=S.labor.overtime[x.m.name]||[blank12(),blank12()], cur=o[y].slice(0,pos+1).map(N), seq=[...o[0],...o[1]].map(N), p=y*12+pos;
+    let avgMax=0; for(let k=2;k<=6;k++){ if(p-k+1<0) break; avgMax=Math.max(avgMax,sum(seq.slice(p-k+1,p+1))/k); }
+    const ot=x.a.ot, cum=sum(cur), cnt=cur.filter(v=>v>=45).length;
+    const lv=(ot>=100||avgMax>80||cnt>6||cum>720)?'ng':(ot>=45||cnt>=5||cum>360||avgMax>60)?'wn':'ok';
+    k36.push({name:x.m.name,ot,cum,cnt,avgMax,lv}); }
+  k36.sort((a,b)=>({ng:0,wn:1,ok:2}[a.lv]-{ng:0,wn:1,ok:2}[b.lv])||b.ot-a.ot);
+  return {s,cm,e,days,totalDays,month,ytd,hi,lo,k36,pjN:pj.length};
+}
+function pdfPage2(key,C){
+  const D=rep2Data(key,C), {s,cm,e,days,totalDays,month,ytd}=D, r=s.rows[cm], prev=cm>0?s.rows[cm-1]:null, d=new Date(), tp=s.tp||0;
+  const y=v=>v==null||!isFinite(v)?'—':(v<0?'−':'')+'¥'+Math.round(Math.abs(v)).toLocaleString();
+  const man=v=>v==null||!isFinite(v)?'—':(v<0?'−':'')+(Math.abs(v)/1e4).toLocaleString('ja-JP',{maximumFractionDigits:0})+'万円';
+  const pc=v=>v==null||!isFinite(v)?'—':(v*100).toFixed(1)+'%';
+  const hh=v=>v==null||!isFinite(v)?'—':(Math.round(v*10)/10).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const sg=(v,f)=>v==null||!isFinite(v)?'—':`<span class="${v>=0?'p':'n'}">${v>=0?'+':'−'}${f(Math.abs(v))}</span>`;
+  const sgY=v=>sg(v,a=>'¥'+Math.round(a).toLocaleString()), sgH=v=>sg(v,a=>hh(a)+'h');
+  const B=t=>`<li>${t}</li>`;
+  // ---- 年間の推移
+  const live=s.rows.slice(0,e), cum=sum(live.map(x=>x.F)), cumT=sum(live.map(x=>x.G)), cumD=sum(live.map(x=>x.D)), cumJ=sum(live.map(x=>x.J));
+  const avgU=div(cumD,cumJ), L=live[e-1]?.L, fc=L?cum/L:null, tgtJcum=(s.tgtHours||0)*sum(days.slice(0,e))/totalDays;
+  const us=live.map((x,i)=>({i,u:x.I})).filter(x=>x.u), uMax=us.length?us.reduce((a,b)=>b.u>a.u?b:a):null, uMin=us.length?us.reduce((a,b)=>b.u<a.u?b:a):null;
+  const trend=us.length>=2?us[us.length-1].u-us[us.length-2].u:null;
+  const uFac=(avgU!=null&&tp)?(avgU-tp)*cumJ:null, hFac=tp?(cumJ-tgtJcum)*tp:null;
+  let yr=B(`累計売上は <b>${y(cum)}</b>（年間目標 ${y(s.target)} の <b>${pc(div(cum,s.target))}</b>）。ここまでの目標 ${y(cumT)} に対して <b>${sgY(cum-cumT)}</b>。`)
+    +B(`このペースが続くと、期末の着地は <b>約${man(fc)}</b>（目標比 ${pc(div(fc,s.target))}）の見込み。`)
+    +B(`設計単価の累計は <b>${y(avgU)}</b>（目標単価 ${y(tp)}、${sgY(avgU!=null?avgU-tp:null)}）。月別は ${us.map(x=>`${MONTHS[x.i]} ${y(x.u)}`).join(' → ')||'—'}${uMax&&uMin&&us.length>1?`（最高 ${MONTHS[uMax.i]}・最低 ${MONTHS[uMin.i]}）`:''}。`)
+    +B(`設計出来高時間の累計は <b>${hh(cumJ)}h</b>（ここまでの目標 ${hh(tgtJcum)}h、${sgH(cumJ-tgtJcum)}）。`);
+  const yrC=uFac==null||hFac==null?'':(uFac>=0&&hFac>=0)?'単価・出来高時間ともに目標を上回り、売上の上積みにつながっています。'
+    :(uFac>=0&&hFac<0)?`単価は目標を上回っていますが、出来高時間の不足（約${man(-hFac)}相当）が売上の伸びを抑えています。`
+    :(uFac<0&&hFac>=0)?`出来高時間は確保できていますが、単価の低さ（約${man(-uFac)}相当）が売上を押し下げています。`
+    :`単価（約${man(-uFac)}相当）と出来高時間（約${man(-hFac)}相当）の両方が目標を下回っています。`;
+  if(yrC) yr+=B(`<b>考察：</b>${yrC}${trend!=null?`直近の単価は前月から${trend>=0?'上昇':'低下'}（${sgY(trend)}）しています。`:''}`);
+  // ---- 今月
+  const Jt=(s.tgtHours||0)*days[cm]/totalDays, mU=(r.I!=null&&tp)?(r.I-tp)*r.J:null, mH=tp?(r.J-Jt)*tp:null;
+  const H43=key==='all'&&S.history&&S.history.sales&&S.history.sales[3]?N(S.history.sales[3][cm]):null;
+  let mo=B(`${MONTHS[cm]}度の売上は <b>${y(r.F)}</b>（目標 ${y(r.G)}、<b>${sgY(r.H)}</b>）${prev?`。前月比 ${sgY(r.F-prev.F)}`:''}${H43?`、43期同月比 ${pc(div(r.F,H43))}`:''}。`)
+    +B(`設計単価は <b>${y(r.I)}</b>（目標単価 ${y(tp)}、${sgY(r.I!=null?r.I-tp:null)}）${prev&&prev.I?`。前月 ${y(prev.I)} から ${sgY(r.I-prev.I)}`:''}。`)
+    +B(`設計出来高時間は <b>${hh(r.J)}h</b>（月の目標 ${hh(Jt)}h、${sgH(r.J-Jt)}）。SC売上 ${y(r.E)}。`);
+  if(mU!=null&&mH!=null) mo+=B(`<b>考察：</b>目標との差 ${sgY(r.H)} のうち、単価による分は <b>${sgY(mU)}</b>、出来高時間による分は <b>${sgY(mH)}</b>。${Math.abs(mU)>=Math.abs(mH)?'今月は単価の影響が大きい月です。':'今月は出来高時間の影響が大きい月です。'}`);
+  // ---- 案件
+  const pjT=(arr,cls)=>arr.length?`<table class="p2t"><thead><tr><th class="l">客先</th><th class="l">案件</th><th class="l">担当</th><th>出来高</th><th>実質計</th><th>単価</th><th>目標比</th></tr></thead><tbody>${arr.map(x=>`<tr><td class="l">${esc(CUST_SHORT[x.c.id]||x.c.id)}</td><td class="l nm">${esc(x.r.name||'')}</td><td class="l">${esc(x.r.tanto||'')}</td><td>${hh(x.h)}h</td><td>${y(x.net)}</td><td class="b ${cls}">${y(x.u)}</td><td>${tp?pc(x.u/tp):'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="p2e">対象の案件がありません</div>';
+  // ---- 労務
+  const KM={tot:['総労働時間','少ないほど負荷は低いが、出来高確保とのバランスを確認'],dk:['出来高時間（SC含む）',''],gen:['一般時間',''],ot:['残業時間','']};
+  const lcard=k=>{ const a=month.act[k], t=month.tgt[k], ya=ytd.act[k], yt=ytd.tgt[k], rt=div(a,t), good=k==='dk'?a>=t:k==='tot'?(rt!=null&&rt>=.95&&rt<=1.05):a<=t;
+    const per=month.per.map(x=>({n:x.m.name,d:x.a[k]-x.t[k]})).sort((p,q)=>k==='dk'?p.d-q.d:q.d-p.d).filter(x=>k==='dk'?x.d<0:x.d>0).slice(0,3);
+    let cm2=k==='tot'?(a>=t?`目標を ${hh(a-t)}h 上回っています。残業・休日出勤の増加がないか確認。`:`目標を ${hh(t-a)}h 下回っています。有給・欠勤の影響か、稼働不足かを確認。`)
+      :k==='dk'?(a>=t?`目標を ${hh(a-t)}h 上回り、売上に直結する時間は確保できています。`:`目標に ${hh(t-a)}h 不足（売上換算 約${man((t-a)*tp)}）。`)
+      :k==='gen'?(a<=t?`目標内（${hh(t-a)}h 余裕）です。`:`目標を ${hh(a-t)}h 超過。出来高時間を圧迫していないか確認。`)
+      :(a<=t?`目標内（1人平均 ${hh(div(a,month.n))}h）です。`:`目標を ${hh(a-t)}h 超過（1人平均 ${hh(div(a,month.n))}h）。`);
+    const who=per.length?`<div class="p2w">${k==='dk'?'不足が大きい人':'超過が大きい人'}：${per.map(x=>`${esc(x.n)} ${sgH(x.d)}`).join('、')}</div>`:'';
+    return `<div class="p2c lab"><div class="p2h">${KM[k][0]}<span class="chip2 ${good?'ok':'ng'}">${pc(rt)}</span></div>
+      <div class="p2n"><b>${hh(a)}<small>h</small></b><span>目標 ${hh(t)}h ・ ${sgH(a-t)}</span></div>
+      <div class="p2y">9月〜${MONTHS[cm]}累計 ${hh(ya)}h ／ 目標 ${hh(yt)}h（${pc(div(ya,yt))}）</div><div class="p2x">${cm2}</div>${who}</div>`; };
+  const ng=D.k36.filter(x=>x.lv!=='ok');
+  const k36=`<table class="p2t k36"><thead><tr><th class="l">メンバー</th><th>当月</th><th>協定年度累計</th><th>45h以上</th><th>2〜6か月平均(最大)</th><th>判定</th></tr></thead><tbody>${D.k36.map(x=>`<tr><td class="l">${esc(x.name)}</td><td class="${x.ot>=60?'n':x.ot>=45?'w':''}">${hh(x.ot)}h</td><td class="${x.cum>720?'n':x.cum>360?'w':''}">${hh(x.cum)}h</td><td class="${x.cnt>6?'n':x.cnt>=5?'w':''}">${x.cnt}回</td><td class="${x.avgMax>80?'n':x.avgMax>60?'w':''}">${hh(x.avgMax)}h</td><td><span class="chip2 ${x.lv}">${x.lv==='ok'?'問題なし':x.lv==='wn'?'注意':'超過'}</span></td></tr>`).join('')}</tbody></table>`;
+  const otTxt=ng.length?`注意・超過：${ng.map(x=>esc(x.name)).join('、')}。`:'36協定の上限に近い人はいません。';
+  return `<div class="pdfp p2"><div class="ph"><div><div class="pey">MONTHLY REPORT ・ 考察</div><h1>施工グループ 44期 ${MONTHS[cm]}度 月次レポート　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}　― 考察</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>2 / 2</div></div>
+  <div class="p2g2"><div class="p2c"><div class="p2h">年間を通しての売上と単価の推移</div><ul>${yr}</ul></div><div class="p2c"><div class="p2h">${MONTHS[cm]}度の売上と単価</div><ul>${mo}</ul></div></div>
+  <div class="p2g2"><div class="p2c"><div class="p2h">高単価案件<span class="t">${MONTHS[cm]}度・出来高3h以上・単価の高い順</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${MONTHS[cm]}度・出来高3h以上・単価の低い順</span></div>${pjT(D.lo,'n')}</div></div>
+  <div class="p2g4">${lcard('tot')}${lcard('dk')}${lcard('gen')}<div class="p2c lab ot"><div class="p2h">残業時間と36協定<span class="chip2 ${month.act.ot<=month.tgt.ot?'ok':'ng'}">${pc(div(month.act.ot,month.tgt.ot))}</span></div>
+    <div class="p2n"><b>${hh(month.act.ot)}<small>h</small></b><span>目標 ${hh(month.tgt.ot)}h ・ ${sgH(month.act.ot-month.tgt.ot)} ・ 1人平均 ${hh(div(month.act.ot,month.n))}h</span></div><div class="p2x">${otTxt}</div>${k36}</div></div>
+  <div class="pft">目標：売上・単価・設計出来高は「2-1 売上集計表」の設定、労務時間は1人1か月の目標（シミュレーションの前提）× 在籍人数（${month.n}人）。36協定：月45h・年360h（原則）、特別条項は月100h未満・2〜6か月平均80h以内・年720h以内・45h超は年6回まで（協定年度は11月度から）。</div></div>`;
+}
 async function makePdf(keys){
   const btns=[...document.querySelectorAll('[data-pdf]')]; btns.forEach(b=>b.disabled=true);
   toast('PDFを作っています…');
@@ -1734,7 +1838,10 @@ async function makePdf(keys){
       const cv=await html2canvas(w.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true});
       ch.destroy();
       if(i) pdf.addPage('a4','landscape');
-      pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,0,297,210,undefined,'FAST'); }
+      pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,0,297,210,undefined,'FAST');
+      w.innerHTML=pdfPage2(k,C); await new Promise(r=>setTimeout(r,30));
+      const cv2=await html2canvas(w.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true});
+      pdf.addPage('a4','landscape'); pdf.addImage(cv2.toDataURL('image/jpeg',0.93),'JPEG',0,0,297,210,undefined,'FAST'); }
     w.innerHTML='';
     const nm=keys.length>1?'3区分':PDF_SC[keys[0]][0];
     pdf.save(`44期_${MONTHS[UI.cm]}度_月次レポート_${nm}.pdf`);
@@ -1847,15 +1954,15 @@ async function makeMrPdf(keys){
   }catch(err){ toast('PDFを作れませんでした：'+(err.message||err)); }
   finally{ if(window.Chart) Chart.defaults.animation=ani; UI.mrPrint=false; UI.mrScope=keep; ANIM=false; render(); btns.forEach(b=>b.disabled=false); }
 }
-function repFit(){ const w=document.querySelector('.repwrap'); if(!w) return; const p=w.querySelector('.pdfp'), k=Math.min(1,w.clientWidth/1123); p.style.transform=`scale(${k})`; w.style.height=Math.ceil(794*k)+'px'; }
+function repFit(){ document.querySelectorAll('.repwrap').forEach(w=>{ const p=w.querySelector('.pdfp'); if(!p) return; const k=Math.min(1,w.clientWidth/1123); p.style.transform=`scale(${k})`; w.style.height=Math.ceil(794*k)+'px'; }); }
 function vReport(C){
   const key=UI.repScope||'all';
   CHARTQ.push(()=>{ const cv=document.querySelector('.repwrap .pcv'); if(cv) charts.push(pdfChart(cv,key,C)); });
   setTimeout(repFit,0); if(!window._repRs){ window._repRs=true; addEventListener('resize',repFit); }
-  return `<div class="toolbar noprint" style="flex-wrap:wrap"><span class="note">上の月切り替えで対象月を変えられます。画面の内容がそのままPDF（区分ごとにA4横1枚）になります。</span><span class="sp"></span>
+  return `<div class="toolbar noprint" style="flex-wrap:wrap"><span class="note">上の月切り替えで対象月を変えられます。画面の内容がそのままPDF（区分ごとにA4横2枚：1枚目＝集計表、2枚目＝考察）になります。</span><span class="sp"></span>
     <span class="seg">${['all','A','B'].map(k=>`<button class="${key===k?'on':''}" data-ui="repScope=${k}">${PDF_SC[k][0]}</button>`).join('')}</span>
     <div class="pdfbtns" style="margin-left:10px"><span>PDF</span><button class="btn" data-pdf="${key}">この区分</button><button class="btn pri" data-pdf="all,A,B">${ic('print',15)}3枚まとめて</button></div></div>
-  <div class="repwrap">${pdfPage(key,C)}</div>`;
+  <div class="repwrap">${pdfPage(key,C)}</div><div class="repwrap" style="margin-top:18px">${pdfPage2(key,C)}</div>`;
 }
 
 /* =========================================================
