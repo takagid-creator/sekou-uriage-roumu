@@ -241,6 +241,8 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .s21ch{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .s21ch h4{margin:0 0 8px;font-size:14px}.s21ch h4 span{font-size:11px;font-weight:500;color:var(--mute);margin-left:10px}
 .s21note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.s21cn{margin:8px 0 0 auto;max-width:520px;font-size:11.5px;line-height:1.7;color:var(--mute);border:1px solid var(--line,#dfe3ee);border-radius:8px;padding:8px 12px;background:#fafbff}
+.s21cn b{color:var(--ink,#1f2a44)}
 .report table.t td.pos{color:#2563eb;font-weight:700}.report table.t td.neg{color:#e11d48;font-weight:700}
 .fi.ro{display:flex;align-items:center;justify-content:flex-end;background:var(--card2,#f4f6fb);color:var(--ink2);font-weight:700;cursor:default}
 .scth{display:flex;align-items:center;gap:10px;padding:8px 10px 4px}.scth b{font-size:13.5px}.sct .cmh{background:var(--accs)}
@@ -465,7 +467,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v61</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v62</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1557,6 +1559,7 @@ function s21Html(key){
   s.rows.forEach((x,mi)=>{ h+=line(MONTHS[mi],x,'',mi); if(mi===5) h+=line('上期合計',s.h1,'sum'); });
   h+=line('下期合計',s.h2,'sum')+line('合計',s.tot,'sum');
   h+=`</tbody></table></div>
+  <div class="s21cn"><b>繰越時間反映の計算</b><br>月度：（その月の売上＋その月の繰越増減h×<b>その月の設計単価</b>）÷その月の目標売上−1<br>年間：（累計売上＋繰越時間h×<b>累計の平均単価</b>）÷年間売上目標−達成率経過<br>※単価は表のグループ（全体／A／B）ごとの設計単価（SC抜き）。累計の平均単価＝9月度〜表示月度の設計売上÷設計出来高時間</div>
   <div class="s21ch"><h4>44期　${key==='all'?'':key==='A'?'グループA　':'グループB　'}売上推移<span>累計の達成率（売上実績）と目標達成率（目標売上）。色の帯が最新の月</span></h4><div style="height:300px;position:relative"><canvas id="s21c"></canvas></div></div>
   <div class="s21note">元Excel「2-1.売上集計表」と同じ項目です。達成率のバーの縦線は目標達成率（ペース）。薄い行はまだ実績が入っていない月です。</div></div>`;
   return h;
