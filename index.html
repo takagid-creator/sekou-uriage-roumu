@@ -304,6 +304,10 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .pdfp .chip2{display:inline-block;font-size:8.6px;font-weight:800;padding:1px 7px;border-radius:10px;margin-left:auto}.pdfp .chip2.ok{background:#dcfce7;color:#15803d}.pdfp .chip2.wn{background:#fef3c7;color:#b45309}.pdfp .chip2.ng{background:#ffe4e6;color:#be123c}
 .pdfp .p2t .chip2{margin:0}.pdfp .lab .p2n{display:flex;flex-direction:column;margin:2px 0 3px}.pdfp .lab .p2n b{font-size:20px;font-weight:800;color:#0f172a;line-height:1.1}.pdfp .lab .p2n b small{font-size:11px;color:#64748b;margin-left:2px}
 .pdfp .lab .p2n span{font-size:9px;color:#475569}.pdfp .p2y{font-size:8.8px;color:#475569;background:#f8fafc;border-radius:6px;padding:3px 6px;margin-bottom:4px}.pdfp .p2x{font-size:9.3px;line-height:1.5;color:#1e293b}.pdfp .p2w{font-size:8.8px;color:#64748b;margin-top:3px;line-height:1.45}
+.pdfp .p2cause{border-color:#fda4af;background:#fff8f8}.pdfp .p2cause .p2h{border-left-color:#e11d48;margin-bottom:3px}
+.pdfp .ctxt{font-size:9.2px;line-height:1.45;color:#1e293b;white-space:pre-wrap;column-count:2;column-gap:22px;border-radius:5px;outline:none;cursor:text}.repwrap .ctxt:hover{background:#fff1f2}.repwrap .ctxt:focus{background:#fff;box-shadow:0 0 0 2px #fb7185}
+.pdfp .creset{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;font-size:8.5px;padding:1px 7px;cursor:pointer;color:#475569}
+.pdfp.p2.hasc{gap:6px}.pdfp.p2.hasc .p2c{padding-top:5px;padding-bottom:5px}.pdfp.p2.hasc .p2c ul{line-height:1.42}.pdfp.p2.hasc .p2t td{padding-top:1.3px;padding-bottom:1.3px}.pdfp.p2.hasc .lab .p2n b{font-size:16px}.pdfp.p2.hasc .p2y{margin-bottom:2px;padding:2px 6px}.pdfp.p2.hasc .p2x{line-height:1.35}
 .pdfp .ot .p2n{flex-direction:row;align-items:baseline;gap:10px}.pdfp .k36{margin-top:4px}
 
 .l3t td,.l3t th{padding:6px 6px;font-size:11.5px}.l3t th.g44,.l3t td.g44{background:rgba(91,91,240,.06)}.l3t th.g43,.l3t td.g43{background:rgba(148,163,184,.10)}.l3t td.wn{color:#c27c00;font-weight:700}.l3t td.neg{color:var(--ng);font-weight:700}.l3c .cmh{background:var(--accs)}
@@ -475,7 +479,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v68</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v72</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1788,6 +1792,43 @@ function rep2Data(key,C){
   k36.sort((a,b)=>({ng:0,wn:1,ok:2}[a.lv]-{ng:0,wn:1,ok:2}[b.lv])||b.ot-a.ot);
   return {s,cm,e,days,totalDays,month,ytd,hi,lo,k36,pjN:pj.length,pyd};
 }
+// 売上が目標を30万円以上下回った月の原因（自動の推定文。画面で書き換えられる）
+const CAUSE_GAP=300000;
+function causeAuto(key,C,D){
+  const {s,cm,month,days,totalDays}=D, r=s.rows[cm], tp=s.tp||0, L=[];
+  const man=v=>(Math.round(Math.abs(v)/1e3)/10).toLocaleString('ja-JP')+'万円', yn=v=>'¥'+Math.round(v).toLocaleString(), h1=v=>(Math.round(v*10)/10).toLocaleString('ja-JP',{minimumFractionDigits:1});
+  const inG=name=>{ const g=grp(name,cm); return key==='all'?(g==='A'||g==='B'):g===key; };
+  const Jt=(s.tgtHours||0)*days[cm]/totalDays, mU=(r.I!=null&&tp)?(r.I-tp)*r.J:0, mH=tp?(r.J-Jt)*tp:0;
+  if(mU<0){
+    // 同じ受注Noは1案件として合算し、影響額10万円以上だけ載せる
+    const g={}; for(const c of S.customers){ if(c.kind==='sc') continue; for(const x of c.rows){ const h=N(x.m[cm][0]); if(h<=0||!inG(x.tanto)) continue; const o=g[c.id+'|'+(x.no||x.name)] ||= {name:x.name,h:0,net:0,exp:0}; o.h+=h; o.net+=rowNet(x,cm); o.exp+=N(x.m[cm][2]); } }
+    const pj=Object.values(g).map(o=>({...o,u:o.net/o.h,d:(tp-o.net/o.h)*o.h})).filter(o=>o.d>=100000).sort((a,b)=>b.d-a.d);
+    L.push(`■ 単価の低さ（約${man(mU)}）：設計単価 ${yn(r.I)}／目標 ${yn(tp)}`);
+    for(const q of pj.slice(0,3)) L.push(`　・${q.name||'(物件名なし)'}${q.exp>0?'（現場調査あり）':''} 単価 ${yn(q.u)}・${h1(q.h)}h → 約${man(q.d)}`);
+    if(pj.length>3) L.push(`　・ほか${pj.length-3}件`);
+    if(!pj.length) L.push('　・影響額10万円以上の案件はありません');
+  }
+  if(mH<0) L.push(`■ 出来高時間の少なさ（約${man(mH)}）：${h1(r.J)}h／目標 ${h1(Jt)}h（${h1(r.J-Jt)}h）`);
+  const gx=month.act.gen-month.tgt.gen;
+  if(gx>0){ const who=month.per.map(x=>({n:x.m.name,d:x.a.gen-x.t.gen})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3).map(x=>`${x.n} +${h1(x.d)}h`).join('、');
+    L.push(`■ 一般時間の多さ：${h1(month.act.gen)}h／目標 ${h1(month.tgt.gen)}h（+${h1(gx)}h、出来高なら約${man(gx*tp)}分）`); if(who) L.push(`　・超過が大きい人：${who}`); }
+  if(r.R>0) L.push(`■ 繰越時間の多さ：前月より +${h1(r.R)}h（残高 ${h1(r.Q)}h、約${man(r.R*(r.I||tp))}分が当月の売上に未反映）`);
+  if(!L.length) L.push('■ 自動で特定できる原因はありません。内容を入力してください。');
+  return L.join('\n');
+}
+function causeBox(key,C,D){
+  const r=D.s.rows[D.cm];
+  if(D.cm>=D.e||!(r.H<=-CAUSE_GAP)) return '';
+  const id=D.cm+':'+key, saved=(S.settings.cause||{})[id], txt=saved!=null?saved:causeAuto(key,C,D);
+  return `<div class="p2c p2cause"><div class="p2h">売上が ¥${Math.round(-r.H).toLocaleString()} 下回った原因<span class="t">${saved!=null?'編集済み':'自動推定'}・文章はクリックして書き換えできます</span>${saved!=null?`<button class="creset noprint" data-html2canvas-ignore data-causereset="${id}">自動の文に戻す</button>`:''}</div>
+    <div class="ctxt" contenteditable="true" spellcheck="false" data-cause="${id}">${esc(txt)}</div></div>`;
+}
+if(!window._cause){ window._cause=true;
+  const commit=el=>{ const id=el.dataset.cause, v=el.innerText.replace(/\n+$/,''); if(v===el.dataset.orig) return; snapshot(); (S.settings.cause ||= {})[id]=v; el.dataset.orig=v; save(); toast('原因を保存しました'); };
+  document.addEventListener('focusin',e=>{ const el=e.target.closest&&e.target.closest('[data-cause]'); if(el) el.dataset.orig=el.innerText.replace(/\n+$/,''); });
+  document.addEventListener('focusout',e=>{ const el=e.target.closest&&e.target.closest('[data-cause]'); if(el) commit(el); });
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-causereset]'); if(!b) return; snapshot(); delete (S.settings.cause||{})[b.dataset.causereset]; save(); ANIM=false; render(); });
+}
 function pdfPage2(key,C){
   const D=rep2Data(key,C), {s,cm,e,days,totalDays,month,ytd}=D, r=s.rows[cm], prev=cm>0?s.rows[cm-1]:null, d=new Date(), tp=s.tp||0;
   const y=v=>v==null||!isFinite(v)?'—':(v<0?'−':'')+'¥'+Math.round(Math.abs(v)).toLocaleString();
@@ -1818,10 +1859,10 @@ function pdfPage2(key,C){
   let mo=B(`${MONTHS[cm]}度の売上は <b>${y(r.F)}</b>（目標 ${y(r.G)}、<b>${sgY(r.H)}</b>）${prev?`。前月比 ${sgY(r.F-prev.F)}`:''}${H43?`、43期同月比 ${pc(div(r.F,H43))}`:''}。`)
     +B(`設計単価は <b>${y(r.I)}</b>（目標単価 ${y(tp)}、${sgY(r.I!=null?r.I-tp:null)}）${prev&&prev.I?`。前月 ${y(prev.I)} から ${sgY(r.I-prev.I)}`:''}。`)
     +B(`設計出来高時間は <b>${hh(r.J)}h</b>（月の目標 ${hh(Jt)}h、${sgH(r.J-Jt)}）。SC売上 ${y(r.E)}。`);
-  if(mU!=null&&mH!=null){ const mS=(r.H||0)-mU-mH, big=[['単価',mU],['出来高時間',mH],['SC売上',mS]].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0][0];
-    mo+=B(`<b>考察：</b>目標との差 ${sgY(r.H)} のうち、単価による分は <b>${sgY(mU)}</b>、出来高時間による分は <b>${sgY(mH)}</b>${Math.abs(mS)>=1000?`、SC売上（想定との差）による分は <b>${sgY(mS)}</b>`:''}。今月は${big}の影響が大きい月です。`); }
+  if(mU!=null&&mH!=null){ const big=Math.abs(mU)>=Math.abs(mH)?'単価':'出来高時間';
+    mo+=B(`<b>考察：</b>設計売上（SC除く）の目標との差 ${sgY(mU+mH)} のうち、単価による分は <b>${sgY(mU)}</b>、出来高時間による分は <b>${sgY(mH)}</b>。今月は${big}の影響が大きい月です。`); }
   // ---- 案件
-  const pjT=(arr,cls)=>arr.length?`<table class="p2t"><thead><tr><th class="l">客先</th><th class="l">案件</th><th class="l">担当</th><th>出来高</th><th>実質計</th><th>単価</th><th>目標比</th></tr></thead><tbody>${arr.map(x=>`<tr><td class="l">${esc(CUST_SHORT[x.c.id]||x.c.id)}</td><td class="l nm">${esc(x.r.name||'')}</td><td class="l">${esc(x.r.tanto||'')}</td><td>${hh(x.h)}h</td><td>${y(x.net)}</td><td class="b ${cls}">${y(x.u)}</td><td>${tp?pc(x.u/tp):'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="p2e">該当する案件はありません</div>';
+  const pjT=(arr,cls)=>arr.length?`<table class="p2t"><thead><tr><th class="l">客先</th><th class="l">案件</th>${cls==='n'?'':'<th class="l">担当</th>'}<th>出来高</th><th>実質計</th><th>単価</th><th>目標比</th></tr></thead><tbody>${arr.map(x=>`<tr><td class="l">${esc(CUST_SHORT[x.c.id]||x.c.id)}</td><td class="l nm">${esc(x.r.name||'')}${cls==='n'&&N(x.r.m[cm][2])>0?'（現場調査あり）':''}</td>${cls==='n'?'':`<td class="l">${esc(x.r.tanto||'')}</td>`}<td>${hh(x.h)}h</td><td>${y(x.net)}</td><td class="b ${cls}">${y(x.u)}</td><td>${tp?pc(x.u/tp):'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="p2e">該当する案件はありません</div>';
   // ---- 労務
   const KM={tot:['総労働時間','少ないほど負荷は低いが、出来高確保とのバランスを確認'],dk:['出来高時間（SC含む）',''],gen:['一般時間',''],ot:['残業時間','']};
   const ptab=k=>{ const rows=month.per.map(x=>{ const yd=D.pyd[x.m.name]; return {n:x.m.name,a:x.a[k],t:x.t[k],d:x.a[k]-x.t[k],yd:yd?yd.act[k]-yd.tgt[k]:0}; }).sort((p,q)=>k==='dk'?p.d-q.d:q.d-p.d);
@@ -1840,8 +1881,10 @@ function pdfPage2(key,C){
   const ng=D.k36.filter(x=>x.lv!=='ok');
   const k36=`<table class="p2t k36"><thead><tr><th class="l">メンバー</th><th>当月</th><th>協定年度累計</th><th>45h以上</th><th>2〜6か月平均(最大)</th><th>判定</th></tr></thead><tbody>${D.k36.map(x=>`<tr><td class="l">${esc(x.name)}</td><td class="${x.ot>=60?'n':x.ot>=45?'w':''}">${hh(x.ot)}h</td><td class="${x.cum>720?'n':x.cum>360?'w':''}">${hh(x.cum)}h</td><td class="${x.cnt>6?'n':x.cnt>=5?'w':''}">${x.cnt}回</td><td class="${x.avgMax>80?'n':x.avgMax>60?'w':''}">${hh(x.avgMax)}h</td><td><span class="chip2 ${x.lv}">${x.lv==='ok'?'問題なし':x.lv==='wn'?'注意':'超過'}</span></td></tr>`).join('')}</tbody></table>`;
   const otTxt=ng.length?`注意・超過：${ng.map(x=>esc(x.name)).join('、')}。`:'36協定の上限に近い人はいません。';
-  return `<div class="pdfp p2"><div class="ph"><div><div class="pey">MONTHLY REPORT ・ 考察</div><h1>施工グループ 44期 ${MONTHS[cm]}度 月次レポート　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}　― 考察</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>2 / 2</div></div>
+  const cbox=causeBox(key,C,D);
+  return `<div class="pdfp p2${cbox?' hasc':''}"><div class="ph"><div><div class="pey">MONTHLY REPORT ・ 考察</div><h1>施工グループ 44期 ${MONTHS[cm]}度 月次レポート　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}　― 考察</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>2 / 2</div></div>
   <div class="p2g2"><div class="p2c"><div class="p2h">年間を通しての売上と単価の推移</div><ul>${yr}</ul></div><div class="p2c"><div class="p2h">${MONTHS[cm]}度の売上と単価</div><ul>${mo}</ul></div></div>
+  ${cbox}
   <div class="p2g2"><div class="p2c"><div class="p2h">高単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥8,000以上（案件ページと同じ条件）</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥4,999以下（案件ページと同じ条件）</span></div>${pjT(D.lo,'n')}</div></div>
   <div class="p2g4">${lcard('tot')}${lcard('dk')}${lcard('gen')}<div class="p2c lab ot"><div class="p2h">残業時間と36協定<span class="chip2 ${month.act.ot<=month.tgt.ot?'ok':'ng'}" title="当月実績÷当月目標">目標比 ${pc(div(month.act.ot,month.tgt.ot))}</span></div>
     <div class="p2n"><b>${hh(month.act.ot)}<small>h</small></b><span>目標 ${hh(month.tgt.ot)}h ・ ${sgH(month.act.ot-month.tgt.ot)} ・ 1人平均 ${hh(div(month.act.ot,month.n))}h</span></div><div class="p2x">${otTxt}</div><div class="p2y">協定年度累計・45h以上の回数は、協定年度（11月度〜翌10月度）の値</div>${k36}</div></div>
@@ -1992,7 +2035,7 @@ function repZoom(el){
   const close=()=>{ ov.remove(); document.removeEventListener('keydown',kd); }, kd=e=>{ if(e.key==='Escape') close(); };
   ov.addEventListener('click',close); document.addEventListener('keydown',kd);
 }
-if(!window._zmRs){ window._zmRs=true; document.addEventListener('click',e=>{ if(e.target.closest('#zmov')) return; const w=e.target.closest('.repwrap'); if(!w) return; const el=e.target.closest('.p2c,.pch,.pmemo,.pks,.pt'); if(el&&w.contains(el)) repZoom(el); }); }
+if(!window._zmRs){ window._zmRs=true; document.addEventListener('click',e=>{ if(e.target.closest('#zmov')) return; const w=e.target.closest('.repwrap'); if(!w) return; if(e.target.closest('[data-cause],[data-causereset]')) return; const el=e.target.closest('.p2c,.pch,.pmemo,.pks,.pt'); if(el&&w.contains(el)) repZoom(el); }); }
 function vReport(C){
   const key=UI.repScope||'all';
   CHARTQ.push(()=>{ const cv=document.querySelector('.repwrap .pcv'); if(cv) charts.push(pdfChart(cv,key,C)); });
@@ -2148,7 +2191,7 @@ function bindEvents(){
   $('#palRes').addEventListener('click',e=>{ const it=e.target.closest('[data-pi]'); if(!it) return; const x=PAL[+it.dataset.pi]; closePal(); x.f(); });
   $('#pal').addEventListener('mousedown',e=>{ if(e.target.id==='pal') closePal(); });
   document.addEventListener('keydown',e=>{
-    const inField=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+    const inField=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||!!document.activeElement?.isContentEditable;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); openPal(); return; }
     if(e.key==='Escape'){ if($('#pal').classList.contains('on')) closePal(); else if(UI.drawer&&!inField) closeDrawer(); }
     if(!inField&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){ e.preventDefault(); ANIM=false; undo(); }
@@ -2236,7 +2279,7 @@ async function flushSync(){ if(SYNC.busy){ clearTimeout(SYNC.timer); SYNC.timer=
   SYNC.busy=true; const items=[...SYNC.pend].map(([k,v])=>({k,v})); SYNC.pend.clear();
   try{ const j=await apiPut(items); items.forEach(({k,v})=>{ if(!SYNC.pend.has(k)){ if(v==null) delete SYNC.last[k]; else SYNC.last[k]=v; } }); SYNC.busy=false; if(SYNC.pend.size) return flushSync(); setSync('ok'); if(SYNC.notify!=null) runNotify(); }
   catch(e){ SYNC.busy=false; items.forEach(({k,v})=>{ if(!SYNC.pend.has(k)) SYNC.pend.set(k,v); }); setSync('err',String(e.message||e)); clearTimeout(SYNC.timer); SYNC.timer=setTimeout(flushSync,10000); } }
-const typing=()=>{ const a=document.activeElement; if(!a||!/INPUT|TEXTAREA/.test(a.tagName)||a.closest('#pal')) return false; return a.value!==a.defaultValue; };
+const typing=()=>{ const a=document.activeElement; if(a&&a.isContentEditable) return true; if(!a||!/INPUT|TEXTAREA/.test(a.tagName)||a.closest('#pal')) return false; return a.value!==a.defaultValue; };
 function applyInbox(){ const keys=Object.keys(SYNC.inbox); if(!keys.length) return; if(typing()) return;
   const cur=toChunks(S); let changed=false;
   for(const k of keys){ const v=SYNC.inbox[k]; if(SYNC.pend.has(k)) continue; if(v==null){ if(k in cur){ delete cur[k]; changed=true; } delete SYNC.last[k]; } else { if(cur[k]!==v){ cur[k]=v; changed=true; } SYNC.last[k]=v; } }
