@@ -166,7 +166,7 @@ input.fi:not(#pq):focus,.ft:focus{background-color:var(--cream2);border-color:va
 .toolbar.tbadd{position:relative;padding-right:122px;min-height:44px;gap:8px}.toolbar.tbadd .addp{position:absolute;right:0;top:0;white-space:nowrap}
 .fchip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink2);transition:.15s}
 .fchip small{color:var(--mute);font-weight:500}
-.fchip.pbtn.hi.on{background:var(--ok);border-color:var(--ok);color:#fff}.fchip.pbtn.lo.on{background:var(--ng);border-color:var(--ng);color:#fff}.fchip.pbtn.on small{color:#fff;opacity:.85}.fchip.pbtn.m50.on{background:#475569;border-color:#475569;color:#fff}
+.fchip.pbtn.hi.on{background:var(--ok);border-color:var(--ok);color:#fff}.fchip.pbtn.lo.on{background:var(--ng);border-color:var(--ng);color:#fff}.fchip.pbtn.on small{color:#fff;opacity:.85}.seg.m50 button{white-space:nowrap;padding:4px 9px}.seg.m50 button.on{background:#475569;color:#fff}
 .fi.miss,input.fi.miss{background:var(--ngs)!important;border-color:var(--ng)!important}
 .gaih{display:flex;gap:16px;align-items:flex-end;margin-bottom:12px}
 table.histt td{padding:4px 3px}.mkpct{font-size:10.5px;color:var(--ink2);margin:2px 0 3px;text-align:right}.mkpct b{color:var(--acc)}table.histt .fi{min-width:92px}table.histt.mk .fi{min-width:104px}
@@ -475,7 +475,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v66</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v67</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1219,7 +1219,7 @@ function vProj(C){
     <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2);${UI.price?'opacity:.4;pointer-events:none':''}" title="${UI.price?'高単価・低単価の表示中は、その月に出来高のある案件だけが出ています':''}"><button class="sw ${UI.active||UI.price?'on':''}" id="pact"></button>${MONTHS[cm]}度に動きのある案件だけ</label>
     <button class="fchip pbtn hi ${UI.price==='hi'?'on':''}" data-price="hi" title="${MONTHS[cm]}度の出来高${minH}h以上かつ単価¥8,000以上（SC除く）">高単価案件 <small>${hiN}</small></button>
     <button class="fchip pbtn lo ${UI.price==='lo'?'on':''}" data-price="lo" title="${MONTHS[cm]}度の出来高${minH}h以上かつ単価¥4,999以下（SC除く）">低単価案件 <small>${loN}</small></button>
-    <button class="fchip pbtn m50 ${UI.min50?'on':''}" data-min50 title="高単価・低単価の出来高時間の条件を100h以上から50h以上に広げます（もう一度押すと100h以上に戻ります）">${UI.min50?'✓ ':''}50h以上も表示</button>
+    <span class="seg m50" title="高単価・低単価の判定に使う出来高時間の条件">${[[0,'100h以上'],[1,'50h以上']].map(([v,l])=>`<button class="${!!UI.min50===!!v?'on':''}" data-min50="${v}">${l}</button>`).join('')}</span>
     <button class="btn pri addp" data-newproj="">${ic('plus',15)}案件を追加</button></div>
   <div class="grid g4" style="margin-bottom:16px">
     <div class="card kpi"><div class="k">表示中の案件</div><div class="v num">${rows.length}<small>件</small></div></div>
@@ -2102,7 +2102,7 @@ function bindEvents(){
       confirmBox('未入力の人にメールを送りますか？',`${MONTHS[cm]}度の入力のお願いを、次の${miss.length}人に送ります。\n\n${miss.join('、')}`,'メールを送る').then(async ok=>{ if(!ok) return;
         try{ await flushSync(); const j=await apiPost({op:'remind',month:cm,names:miss}); toast(`${j.sent.length}人に送りました`+(j.noaddr.length?`（アドレス未登録：${j.noaddr.join('、')}）`:'')); }
         catch(e){ toast('送れませんでした：'+(e.message||e)); } }); return; } }
-    if(t.closest('[data-min50]')){ UI.min50=!UI.min50; ANIM=false; return render(); }
+    { const mb=t.closest('[data-min50]'); if(mb){ UI.min50=mb.dataset.min50==='1'; ANIM=false; return render(); } }
     { const pb=t.closest('[data-price]'); if(pb){ UI.price=UI.price===pb.dataset.price?'':pb.dataset.price; ANIM=false; return render(); } }
     if(t.id==='pact'){ UI.active=!UI.active; ANIM=false; return render(); }
     if(t.id==='prevMem'||t.id==='nextMem'){ const vm=VM(), i=vm.findIndex(m=>m.name===UI.member); const j=(i+(t.id==='nextMem'?1:-1)+vm.length)%vm.length; UI.member=vm[j].name; ANIM=false; render(); setTimeout(()=>document.querySelector('.fi')?.focus(),0); return; }
