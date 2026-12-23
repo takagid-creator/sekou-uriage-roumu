@@ -475,7 +475,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v67</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v68</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1826,7 +1826,7 @@ function pdfPage2(key,C){
   const KM={tot:['総労働時間','少ないほど負荷は低いが、出来高確保とのバランスを確認'],dk:['出来高時間（SC含む）',''],gen:['一般時間',''],ot:['残業時間','']};
   const ptab=k=>{ const rows=month.per.map(x=>{ const yd=D.pyd[x.m.name]; return {n:x.m.name,a:x.a[k],t:x.t[k],d:x.a[k]-x.t[k],yd:yd?yd.act[k]-yd.tgt[k]:0}; }).sort((p,q)=>k==='dk'?p.d-q.d:q.d-p.d);
     const bad=v=>k==='dk'?v<0:v>0;
-    return `<table class="p2t k36"><thead><tr><th class="l">メンバー</th><th>当月</th><th>目標</th><th>差</th><th>累計差</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="l">${esc(x.n)}</td><td class="${bad(x.d)?'n':''}">${hh(x.a)}h</td><td>${hh(x.t)}h</td><td>${sgH(x.d)}</td><td>${sgH(x.yd)}</td></tr>`).join('')}</tbody></table>`; };
+    return `<table class="p2t k36"><thead><tr><th class="l">メンバー</th><th>当月</th><th>目標</th><th>差</th><th>今期累計差</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="l">${esc(x.n)}</td><td class="${bad(x.d)?'n':''}">${hh(x.a)}h</td><td>${hh(x.t)}h</td><td>${sgH(x.d)}</td><td>${sgH(x.yd)}</td></tr>`).join('')}</tbody></table>`; };
   const lcard=k=>{ const a=month.act[k], t=month.tgt[k], ya=ytd.act[k], yt=ytd.tgt[k], rt=div(a,t), good=k==='dk'?a>=t:k==='tot'?(rt!=null&&rt>=.95&&rt<=1.05):a<=t;
     const per=month.per.map(x=>({n:x.m.name,d:x.a[k]-x.t[k]})).sort((p,q)=>k==='dk'?p.d-q.d:q.d-p.d).filter(x=>k==='dk'?x.d<0:x.d>0).slice(0,3);
     let cm2=k==='tot'?(a>=t?`目標を ${hh(a-t)}h 上回っています。残業・休日出勤の増加がないか確認。`:`目標を ${hh(t-a)}h 下回っています。有給・欠勤の影響か、稼働不足かを確認。`)
@@ -1844,8 +1844,8 @@ function pdfPage2(key,C){
   <div class="p2g2"><div class="p2c"><div class="p2h">年間を通しての売上と単価の推移</div><ul>${yr}</ul></div><div class="p2c"><div class="p2h">${MONTHS[cm]}度の売上と単価</div><ul>${mo}</ul></div></div>
   <div class="p2g2"><div class="p2c"><div class="p2h">高単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥8,000以上（案件ページと同じ条件）</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥4,999以下（案件ページと同じ条件）</span></div>${pjT(D.lo,'n')}</div></div>
   <div class="p2g4">${lcard('tot')}${lcard('dk')}${lcard('gen')}<div class="p2c lab ot"><div class="p2h">残業時間と36協定<span class="chip2 ${month.act.ot<=month.tgt.ot?'ok':'ng'}" title="当月実績÷当月目標">目標比 ${pc(div(month.act.ot,month.tgt.ot))}</span></div>
-    <div class="p2n"><b>${hh(month.act.ot)}<small>h</small></b><span>目標 ${hh(month.tgt.ot)}h ・ ${sgH(month.act.ot-month.tgt.ot)} ・ 1人平均 ${hh(div(month.act.ot,month.n))}h</span></div><div class="p2x">${otTxt}</div>${k36}</div></div>
-  <div class="pft">労務の各カード右上の％（目標比）＝当月実績÷当月目標（全員の合計）。表の「差」は当月実績−当月目標、「累計差」は9月〜${MONTHS[cm]}度の合計の差。<br>目標：売上・単価・設計出来高は「2-1 売上集計表」の設定、労務時間は1人1か月の目標（シミュレーションの前提）× 在籍人数（${month.n}人）。36協定：月45h・年360h（原則）、特別条項は月100h未満・2〜6か月平均80h以内・年720h以内・45h超は年6回まで（協定年度は11月度から）。</div></div>`;
+    <div class="p2n"><b>${hh(month.act.ot)}<small>h</small></b><span>目標 ${hh(month.tgt.ot)}h ・ ${sgH(month.act.ot-month.tgt.ot)} ・ 1人平均 ${hh(div(month.act.ot,month.n))}h</span></div><div class="p2x">${otTxt}</div><div class="p2y">協定年度累計・45h以上の回数は、協定年度（11月度〜翌10月度）の値</div>${k36}</div></div>
+  <div class="pft">労務の各カード右上の％（目標比）＝当月実績÷当月目標（全員の合計）。表の「差」は当月実績−当月目標、「今期累計差」は9月〜${MONTHS[cm]}度の合計の差。<br>目標：売上・単価・設計出来高は「2-1 売上集計表」の設定、労務時間は1人1か月の目標（シミュレーションの前提）× 在籍人数（${month.n}人）。36協定：月45h・年360h（原則）、特別条項は月100h未満・2〜6か月平均80h以内・年720h以内・45h超は年6回まで（協定年度は11月度〜翌10月度）。</div></div>`;
 }
 async function makePdf(keys){
   const btns=[...document.querySelectorAll('[data-pdf]')]; btns.forEach(b=>b.disabled=true);
