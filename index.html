@@ -163,7 +163,7 @@ input.fi:not(#pq):focus,.ft:focus{background-color:var(--cream2);border-color:va
 .seg button{border:0;background:none;padding:6px 14px;border-radius:9px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--mute)}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.toolbar.tbadd{position:relative;padding-right:150px;min-height:44px}.toolbar.tbadd .addp{position:absolute;right:0;top:0;white-space:nowrap}
+.toolbar.tbadd{position:relative;padding-right:122px;min-height:44px;gap:8px}.toolbar.tbadd .addp{position:absolute;right:0;top:0;white-space:nowrap}
 .fchip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink2);transition:.15s}
 .fchip small{color:var(--mute);font-weight:500}
 .fchip.pbtn.hi.on{background:var(--ok);border-color:var(--ok);color:#fff}.fchip.pbtn.lo.on{background:var(--ng);border-color:var(--ng);color:#fff}.fchip.pbtn.on small{color:#fff;opacity:.85}.fchip.pbtn.m50.on{background:#475569;border-color:#475569;color:#fff}
@@ -475,7 +475,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v65</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v66</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1213,9 +1213,9 @@ function vProj(C){
   const tot={h:sum(rows.map(x=>x.t.h)),n:sum(rows.map(x=>x.t.net)),cmh:sum(rows.map(x=>x.cmh)),cmn:sum(rows.map(x=>x.cmn))};
   const tp=C.avgPrice.all;
   let h=`<div class="toolbar">${chips}</div>
-  <div class="toolbar tbadd"><input class="fi t" id="pq" style="max-width:230px" placeholder="物件名・受注No・客先で絞り込み" value="${esc(UI.q)}">
-    <select class="fs" id="ptanto" style="max-width:160px"><option value="">担当：全員</option>${S.members.map(m=>`<option ${UI.tanto===m.name?'selected':''}>${esc(m.name)}</option>`).join('')}</select>
-    <select class="fs" id="psort" style="max-width:190px">${[['tanto','並び：担当者順'],['no','並び：受注No順'],['net','並び：44期 売上順'],['cm',`並び：${MONTHS[cm]}度 売上順`],['h','並び：出来高時間順'],['unitHi','並び：単価の高い順'],...(UI.sort==='unit'?[['unit','並び：単価の低い順']]:[]),['order','並び：入力順']].map(([v,l])=>`<option value="${v}" ${UI.sort===v?'selected':''}>${l}</option>`).join('')}</select>
+  <div class="toolbar tbadd"><input class="fi t" id="pq" style="max-width:180px" placeholder="物件名・No・客先で絞込" value="${esc(UI.q)}">
+    <select class="fs" id="ptanto" style="max-width:135px"><option value="">担当：全員</option>${S.members.map(m=>`<option ${UI.tanto===m.name?'selected':''}>${esc(m.name)}</option>`).join('')}</select>
+    <select class="fs" id="psort" style="max-width:170px">${[['tanto','並び：担当者順'],['no','並び：受注No順'],['net','並び：44期 売上順'],['cm',`並び：${MONTHS[cm]}度 売上順`],['h','並び：出来高時間順'],['unitHi','並び：単価の高い順'],...(UI.sort==='unit'?[['unit','並び：単価の低い順']]:[]),['order','並び：入力順']].map(([v,l])=>`<option value="${v}" ${UI.sort===v?'selected':''}>${l}</option>`).join('')}</select>
     <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2);${UI.price?'opacity:.4;pointer-events:none':''}" title="${UI.price?'高単価・低単価の表示中は、その月に出来高のある案件だけが出ています':''}"><button class="sw ${UI.active||UI.price?'on':''}" id="pact"></button>${MONTHS[cm]}度に動きのある案件だけ</label>
     <button class="fchip pbtn hi ${UI.price==='hi'?'on':''}" data-price="hi" title="${MONTHS[cm]}度の出来高${minH}h以上かつ単価¥8,000以上（SC除く）">高単価案件 <small>${hiN}</small></button>
     <button class="fchip pbtn lo ${UI.price==='lo'?'on':''}" data-price="lo" title="${MONTHS[cm]}度の出来高${minH}h以上かつ単価¥4,999以下（SC除く）">低単価案件 <small>${loN}</small></button>
@@ -1226,12 +1226,12 @@ function vProj(C){
     <div class="card kpi"><div class="k">${MONTHS[cm]}度 実質計</div><div class="v num">${man(tot.cmn)}</div><div class="s">出来高 ${fH(tot.cmh)}h ・ 単価 ${upChip(div(tot.cmn,tot.cmh),tp)}</div></div>
     <div class="card kpi"><div class="k">44期 実質計</div><div class="v num">${man(tot.n)}</div><div class="s">出来高 ${fH(tot.h)}h</div></div>
     <div class="card kpi"><div class="k">44期 平均単価</div><div class="v num">${yen(div(tot.n,tot.h))}</div><div class="s">目標単価 ${yen(tp)}</div></div></div>
-  <div class="card" style="padding:6px 8px"><div class="tw"><table class="t"><thead><tr><th class="l">物件</th><th class="l">客先</th><th class="l">担当</th><th>${MONTHS[cm]}度 出来高</th><th>${MONTHS[cm]}度 実質計</th><th>44期 出来高</th><th>44期 実質計</th><th>単価</th></tr></thead><tbody>`;
+  <div class="card" style="padding:6px 8px"><div class="tw"><table class="t"><thead><tr><th class="l">物件</th><th class="l">客先</th><th class="l">担当</th><th>${MONTHS[cm]}度 出来高</th><th>${MONTHS[cm]}度 実質計</th><th>44期 出来高</th><th>44期 実質計</th><th>${UI.price?MONTHS[cm]+'度 単価':'44期 単価'}</th></tr></thead><tbody>`;
   for(const x of rows){
     const {c,r,i,t}=x, dup=r.no&&dupCnt[c.id+'|'+r.no]>1, unreg=r.tanto&&!memberOf(r.tanto);
     h+=`<tr class="hov" data-proj="${esc(c.id)}|${i}"><td class="l"><span class="pname">${esc(r.name||'(物件名なし)')}</span><span class="pno">${esc(r.no||'—')}</span>${dup?' <span class="chip wn">受注No重複</span>':''}</td>
       <td class="l">${cuBadge(c.id)}</td><td class="l"><span class="who">${avatar(r.tanto)}${esc(r.tanto||'—')}${unreg?' <span class="chip ng">未登録</span>':''}</span></td>
-      <td>${fH(x.cmh,true)}</td><td>${x.cmn?yen(x.cmn):'<span style="color:var(--faint)">—</span>'}</td><td>${fH(t.h,true)}</td><td><b>${t.net?yen(t.net):'—'}</b></td><td>${upChip(div(t.net,t.h),tp)}</td></tr>`;
+      <td>${fH(x.cmh,true)}</td><td>${x.cmn?yen(x.cmn):'<span style="color:var(--faint)">—</span>'}</td><td>${fH(t.h,true)}</td><td><b>${t.net?yen(t.net):'—'}</b></td><td>${upChip(UI.price?cmU(x):div(t.net,t.h),tp)}</td></tr>`;
   }
   if(!rows.length) h+=`<tr><td colspan="8"><div class="empty">条件に合う案件がありません</div></td></tr>`;
   h+=`</tbody></table></div></div>`;
