@@ -166,7 +166,7 @@ input.fi:not(#pq):focus,.ft:focus{background-color:var(--cream2);border-color:va
 .toolbar.tbadd{position:relative;padding-right:150px;min-height:44px}.toolbar.tbadd .addp{position:absolute;right:0;top:0;white-space:nowrap}
 .fchip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink2);transition:.15s}
 .fchip small{color:var(--mute);font-weight:500}
-.fchip.pbtn.hi.on{background:var(--ok);border-color:var(--ok);color:#fff}.fchip.pbtn.lo.on{background:var(--ng);border-color:var(--ng);color:#fff}.fchip.pbtn.on small{color:#fff;opacity:.85}
+.fchip.pbtn.hi.on{background:var(--ok);border-color:var(--ok);color:#fff}.fchip.pbtn.lo.on{background:var(--ng);border-color:var(--ng);color:#fff}.fchip.pbtn.on small{color:#fff;opacity:.85}.fchip.pbtn.m50.on{background:#475569;border-color:#475569;color:#fff}
 .fi.miss,input.fi.miss{background:var(--ngs)!important;border-color:var(--ng)!important}
 .gaih{display:flex;gap:16px;align-items:flex-end;margin-bottom:12px}
 table.histt td{padding:4px 3px}.mkpct{font-size:10.5px;color:var(--ink2);margin:2px 0 3px;text-align:right}.mkpct b{color:var(--acc)}table.histt .fi{min-width:92px}table.histt.mk .fi{min-width:104px}
@@ -475,7 +475,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v64</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v65</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1201,7 +1201,8 @@ function vProj(C){
   const cm=UI.cm, q=UI.q.trim().toLowerCase();
   let rows=allRows().filter(({c,r})=>(UI.cust==='all'||c.id===UI.cust)&&(!UI.tanto||r.tanto===UI.tanto)&&(!q||[r.name,r.no,r.tanto,r.client,r.client2,r.window,CUST_SHORT[c.id]].join(' ').toLowerCase().includes(q))&&(!UI.active||r.m[cm].some(x=>N(x)!==0)));
   rows=rows.map(x=>({...x,t:rowTotals(x.r),cmh:N(x.r.m[cm][0]),cmn:rowNet(x.r,cm)}));
-  const cmU=x=>x.c.kind==='sc'||x.cmh<100?null:Math.round(div(x.cmn,x.cmh)||0);
+  const minH=UI.min50?50:100;
+  const cmU=x=>x.c.kind==='sc'||x.cmh<minH?null:Math.round(div(x.cmn,x.cmh)||0);
   const hiN=rows.filter(x=>{const u=cmU(x);return u!=null&&u>=8000;}).length, loN=rows.filter(x=>{const u=cmU(x);return u!=null&&u<=4999;}).length;
   if(UI.price==='hi') rows=rows.filter(x=>{const u=cmU(x);return u!=null&&u>=8000;});
   if(UI.price==='lo') rows=rows.filter(x=>{const u=cmU(x);return u!=null&&u<=4999;});
@@ -1212,12 +1213,13 @@ function vProj(C){
   const tot={h:sum(rows.map(x=>x.t.h)),n:sum(rows.map(x=>x.t.net)),cmh:sum(rows.map(x=>x.cmh)),cmn:sum(rows.map(x=>x.cmn))};
   const tp=C.avgPrice.all;
   let h=`<div class="toolbar">${chips}</div>
-  <div class="toolbar tbadd"><input class="fi t" id="pq" style="max-width:300px" placeholder="物件名・受注No・客先で絞り込み" value="${esc(UI.q)}">
+  <div class="toolbar tbadd"><input class="fi t" id="pq" style="max-width:230px" placeholder="物件名・受注No・客先で絞り込み" value="${esc(UI.q)}">
     <select class="fs" id="ptanto" style="max-width:160px"><option value="">担当：全員</option>${S.members.map(m=>`<option ${UI.tanto===m.name?'selected':''}>${esc(m.name)}</option>`).join('')}</select>
     <select class="fs" id="psort" style="max-width:190px">${[['tanto','並び：担当者順'],['no','並び：受注No順'],['net','並び：44期 売上順'],['cm',`並び：${MONTHS[cm]}度 売上順`],['h','並び：出来高時間順'],['unitHi','並び：単価の高い順'],...(UI.sort==='unit'?[['unit','並び：単価の低い順']]:[]),['order','並び：入力順']].map(([v,l])=>`<option value="${v}" ${UI.sort===v?'selected':''}>${l}</option>`).join('')}</select>
     <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2);${UI.price?'opacity:.4;pointer-events:none':''}" title="${UI.price?'高単価・低単価の表示中は、その月に出来高のある案件だけが出ています':''}"><button class="sw ${UI.active||UI.price?'on':''}" id="pact"></button>${MONTHS[cm]}度に動きのある案件だけ</label>
-    <button class="fchip pbtn hi ${UI.price==='hi'?'on':''}" data-price="hi" title="${MONTHS[cm]}度の出来高100h以上かつ単価¥8,000以上（SC除く）">高単価案件 <small>${hiN}</small></button>
-    <button class="fchip pbtn lo ${UI.price==='lo'?'on':''}" data-price="lo" title="${MONTHS[cm]}度の出来高100h以上かつ単価¥4,999以下（SC除く）">低単価案件 <small>${loN}</small></button>
+    <button class="fchip pbtn hi ${UI.price==='hi'?'on':''}" data-price="hi" title="${MONTHS[cm]}度の出来高${minH}h以上かつ単価¥8,000以上（SC除く）">高単価案件 <small>${hiN}</small></button>
+    <button class="fchip pbtn lo ${UI.price==='lo'?'on':''}" data-price="lo" title="${MONTHS[cm]}度の出来高${minH}h以上かつ単価¥4,999以下（SC除く）">低単価案件 <small>${loN}</small></button>
+    <button class="fchip pbtn m50 ${UI.min50?'on':''}" data-min50 title="高単価・低単価の出来高時間の条件を100h以上から50h以上に広げます（もう一度押すと100h以上に戻ります）">${UI.min50?'✓ ':''}50h以上も表示</button>
     <button class="btn pri addp" data-newproj="">${ic('plus',15)}案件を追加</button></div>
   <div class="grid g4" style="margin-bottom:16px">
     <div class="card kpi"><div class="k">表示中の案件</div><div class="v num">${rows.length}<small>件</small></div></div>
@@ -2100,6 +2102,7 @@ function bindEvents(){
       confirmBox('未入力の人にメールを送りますか？',`${MONTHS[cm]}度の入力のお願いを、次の${miss.length}人に送ります。\n\n${miss.join('、')}`,'メールを送る').then(async ok=>{ if(!ok) return;
         try{ await flushSync(); const j=await apiPost({op:'remind',month:cm,names:miss}); toast(`${j.sent.length}人に送りました`+(j.noaddr.length?`（アドレス未登録：${j.noaddr.join('、')}）`:'')); }
         catch(e){ toast('送れませんでした：'+(e.message||e)); } }); return; } }
+    if(t.closest('[data-min50]')){ UI.min50=!UI.min50; ANIM=false; return render(); }
     { const pb=t.closest('[data-price]'); if(pb){ UI.price=UI.price===pb.dataset.price?'':pb.dataset.price; ANIM=false; return render(); } }
     if(t.id==='pact'){ UI.active=!UI.active; ANIM=false; return render(); }
     if(t.id==='prevMem'||t.id==='nextMem'){ const vm=VM(), i=vm.findIndex(m=>m.name===UI.member); const j=(i+(t.id==='nextMem'?1:-1)+vm.length)%vm.length; UI.member=vm[j].name; ANIM=false; render(); setTimeout(()=>document.querySelector('.fi')?.focus(),0); return; }
@@ -2276,7 +2279,7 @@ function gasSetup(){
 }
 (function boot(){
   load();
-  try{ const u=JSON.parse(localStorage.getItem(UI_KEY)||'null'); if(u) UI={...UI,...u,drawer:null,cm:null}; }catch(e){}
+  try{ const u=JSON.parse(localStorage.getItem(UI_KEY)||'null'); if(u) UI={...UI,...u,drawer:null,cm:null,min50:false}; }catch(e){}
   document.documentElement.dataset.theme=UI.theme||'light';
   const _save=save; save=function(){ _save(); if(SYNC.api&&SYNC.ready) scheduleSync(); else { const el=$('#saveSt'); if(el){ el.innerHTML='<span style="color:#22c55e">●</span> 保存しました '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}); } } };
   try{ localStorage.setItem(STORE_KEY,JSON.stringify(S)); }catch(e){}
