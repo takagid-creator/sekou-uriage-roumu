@@ -89,6 +89,7 @@ main{display:flex;flex-direction:column;min-width:0;height:100vh}
 .card h3 .t2{font-weight:500;color:var(--mute);font-size:12px}
 .card h3 .r{margin-left:auto;font-weight:500}
 .sec{margin:26px 0 10px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:10px}
+.hro{display:block;padding:3px 2px;color:var(--ink);white-space:nowrap}.hebar{position:sticky;top:8px;z-index:40;display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:9px 16px;border-radius:12px;background:#fff3cf;border:1.5px solid #f59e0b;color:#7c4a03;font-size:13px}.hebar b{font-size:14.5px}.hebar .btn{margin-left:auto}
 .vsleg{display:flex;gap:16px;font-size:12.5px;font-weight:600;color:var(--ink2);margin:-4px 0 6px}.vsleg span{display:inline-flex;align-items:center;gap:6px}.vsleg i{width:13px;height:13px;border-radius:4px}.vsleg u{width:20px;height:0;border-top:3px solid var(--ink)}
 .hsw{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}.hsw b{font-size:13px;color:var(--ink2);margin-right:4px}.hsw button{font:inherit;font-size:14px;font-weight:700;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer}.hsw button:hover{border-color:var(--acc);color:var(--acc)}.hsw button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .sec .t2{font-size:12px;color:var(--mute);font-weight:500}
@@ -500,7 +501,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v84</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v85</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1049,7 +1050,7 @@ function mailTable(){ const CKn=boardNames(), em=MAILV.emails||{}, sent=MAILV.se
   <div class="note" style="margin-top:10px">完了メール送信済み：${Object.keys(sent).length?Object.keys(sent).sort((a,b)=>a-b).map(k=>MONTHS[k]+'度').join('、'):'なし'}</div>`; }
 let CHSIG={},CHPAGE=null;
 function chart(id,cfg){ if(UI.page!==CHPAGE){ CHSIG={}; CHPAGE=UI.page; } { let sig; try{ sig=JSON.stringify(cfg.data); }catch(e){} if(sig&&CHSIG[id]===sig) cfg.options={...(cfg.options||{}),animation:false}; CHSIG[id]=sig; } if(!_bvReg&&window.Chart){ Chart.register(BARVAL); Chart.defaults.layout.padding={top:16}; _bvReg=true; } CHARTQ.push(()=>{ if(!_bvReg&&window.Chart){ Chart.register(BARVAL); Chart.defaults.layout.padding={top:16}; _bvReg=true; } const el=document.getElementById(id); if(el) charts.push(new Chart(el,cfg)); }); return `<canvas id="${id}"></canvas>`; }
-function go(page,extra={}){ UI={...UI,...extra,page}; ANIM=true; $('#page').scrollTop=0; render(); }
+function go(page,extra={}){ HEDIT=false; UI={...UI,...extra,page}; ANIM=true; $('#page').scrollTop=0; render(); }
 
 /* ---------- アラート ---------- */
 function buildAlerts(C){
@@ -1702,6 +1703,8 @@ function histCur(C){
     gen:MONTHS.map((_,mi)=>live(mi)?sum(ms.map(m=>C.labor[m.name].gen[mi])):null),total:MONTHS.map((_,mi)=>live(mi)?sum(ms.map(m=>N(C.labor[m.name].total[mi]))):null),
     heads:sum(MONTHS.slice(0,e).map((_,mi)=>C.heads.A[mi]+C.heads.B[mi]))/e};
 }
+let HEDIT=false; // 過去期（40〜43期）の修正モード。保存せず、ページを離れると表示だけに戻る
+function hin(key,get,set,o={}){ if(HEDIT) return inp(key,get,set,o); const v=get(); return isBlank(v)?'<span class="hro">&nbsp;</span>':`<span class="hro">${o.yen?fY(N(v)):fH(N(v))}</span>`; }
 function vHist(C){
   const H=S.history; if(!H) return '<div class="empty">過去期のデータがありません</div>';
   const e=Math.max(C.elapsed,1), mode=UI.hmode||'year', n=mode==='year'?12:e, met=UI.hmet||'sales', cur=histCur(C);
@@ -1713,9 +1716,9 @@ function vHist(C){
   const dchip=(a,b)=>{ const r=div(a,b); if(r==null||!a) return ''; const d=(r-1)*100; return `<div style="margin-top:3px"><span class="chip ${d>=0?'ok':'ng'}" style="font-size:10.5px">${d>=0?'+':''}${d.toFixed(1)}%</span></div>`; };
   const seg=`<span class="seg"><button class="${mode==='year'?'on':''}" data-ui="hmode=year">年間</button><button class="${mode==='same'?'on':''}" data-ui="hmode=same">同じ期間（9月〜${MONTHS[e-1]}）</button></span>`;
   const plbl=p=>p===4?`44期${mode==='year'&&C.elapsed<12?`<div class="note" style="font-size:10.5px">9月〜${MONTHS[e-1]}の実績</div>`:''}`:P[p];
-  let h=`<div class="toolbar">${seg}<span class="sp"></span><span class="note">40〜43期は元Excel「2-2.売上分析」の値（クリーム色の欄で修正できます）。44期は入力データから自動計算。</span></div>
+  let h=`<div class="toolbar">${seg}<span class="sp"></span><span class="note">40〜43期は元Excel「2-2.売上分析」の値。44期は入力データから自動計算。</span>${HEDIT?'':'<button class="btn" data-hedit style="margin-left:10px">過去期を修正</button>'}</div>${HEDIT?'<div class="hebar"><b>過去期（40〜43期）を修正中</b><span>クリーム色の欄を書き換えられます。変更は全員の画面に反映されます。</span><button class="btn pri" data-hedit>✓ 修正を終わる</button></div>':''}
   <div class="card" style="padding:6px 8px"><div class="tw"><table class="t"><thead><tr><th class="l">期</th><th>平均人数</th><th>売上</th><th>1人当たり売上</th><th>出来高時間</th><th>1人当たり出来高</th><th>時間単価</th><th>一般時間</th><th>1人当たり一般</th><th>総労働時間</th></tr></thead><tbody>
-  ${R.map((x,p)=>`<tr class="${p===4?'sum':''}"><td class="l"><b>${plbl(p)}</b></td><td>${p<4?`<span style="display:inline-block;width:80px">${inp(`hh:${p}`,()=>H.heads[p],v=>H.heads[p]=v,{sm:true})}</span>`:fD(x.heads,2)}</td><td>${yen(x.sales)}${p===4?dchip(x.sales,last.sales):''}</td><td>${yen(x.ps)}</td><td>${fH(x.dk)}${p===4?dchip(x.dk,last.dk):''}</td><td>${fH(x.pd)}</td><td><b>${yen(x.unit)}</b>${p===4?dchip(x.unit,last.unit):''}</td><td>${fH(x.gen)}</td><td>${fH(x.pg)}</td><td>${fH(x.total)}</td></tr>`).join('')}
+  ${R.map((x,p)=>`<tr class="${p===4?'sum':''}"><td class="l"><b>${plbl(p)}</b></td><td>${p<4?`<span style="display:inline-block;width:80px">${hin(`hh:${p}`,()=>H.heads[p],v=>H.heads[p]=v,{sm:true})}</span>`:fD(x.heads,2)}</td><td>${yen(x.sales)}${p===4?dchip(x.sales,last.sales):''}</td><td>${yen(x.ps)}</td><td>${fH(x.dk)}${p===4?dchip(x.dk,last.dk):''}</td><td>${fH(x.pd)}</td><td><b>${yen(x.unit)}</b>${p===4?dchip(x.unit,last.unit):''}</td><td>${fH(x.gen)}</td><td>${fH(x.pg)}</td><td>${fH(x.total)}</td></tr>`).join('')}
   </tbody></table></div><div class="note" style="padding:6px 12px 10px">％は43期との比較${mode==='year'&&C.elapsed<12?'（44期は途中までの実績なので、比べるときは「同じ期間」に切り替えてください）':''}。時間単価＝売上÷出来高時間。</div></div>
   <div class="grid g2" style="margin-top:16px">
     ${[['cH1','期別の売上',R.map(x=>x.sales/1e4),{digits:0,suf:'万',size:14},v=>v.toLocaleString()+'万'],['cH1u','期別の時間単価',R.map(x=>x.unit),{digits:0,pre:'¥',size:14},v=>'¥'+v.toLocaleString()]].map(([id,t,data,bv,tick])=>`<div class="card"><h3>${t}<span class="t2">${mode==='year'?'年間':'9月〜'+MONTHS[e-1]}${id==='cH1u'?'・売上÷出来高時間':''}</span></h3><div class="chartc">${chart(id,{type:'bar',data:{labels:P,datasets:[{label:t,data,backgroundColor:COL,borderRadius:6,maxBarThickness:84}]},options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{barVal:bv,legend:{display:false},tooltip:{callbacks:{label:c=>id==='cH1u'?'¥'+Math.round(c.parsed.y).toLocaleString():Math.round(c.parsed.y).toLocaleString()+'万円'}}},scales:{x:{grid:{display:false},ticks:{font:{size:13,weight:700}}},y:{min:0,ticks:{callback:tick}}}}})}</div></div>`).join('')}
@@ -1729,7 +1732,7 @@ function vHist(C){
   <div class="card"><h3>月別の${METS.find(x=>x[0]===met)[1]}<span class="t2">${met==='sales'?'万円':met==='unit'?'円／h':'h'}</span></h3><div class="chartc">${chart('cH3',{type:'line',data:{labels:MONTHS,datasets:P.map((p,pi)=>({label:p,data:arr(met,pi).map(v=>v==null?null:(met==='sales'?v/1e4:v)),borderColor:COL[pi],backgroundColor:COL[pi],borderWidth:pi===4?3.2:1.8,pointRadius:pi===4?4:2,tension:.3,spanGaps:false}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${met==='sales'?Math.round(c.parsed.y).toLocaleString()+'万円':fmtM(c.parsed.y)}`}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>met==='sales'?v.toLocaleString()+'万':met==='unit'?'¥'+v.toLocaleString():v}}}},plugins:[cmBand(UI.cm)]})}</div>
   <div class="tw" style="margin-top:12px"><table class="t histt"><thead><tr><th class="l">期</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}<th>合計</th></tr></thead><tbody>
   ${P.map((p,pi)=>{ const a=arr(met,pi), tot=met==='unit'?div(sum(arr('sales',pi).map(v=>v||0)),sum(arr('dk',pi).map(v=>v||0))):sum(a.map(v=>v||0));
-    return `<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b></td>${MONTHS.map((_,mi)=>`<td>${pi<4?inp(`hm:${met}:${pi}:${mi}`,()=>H[met][pi][mi],v=>H[met][pi][mi]=v,{sm:true,yen:met==='sales'||met==='unit'}):(a[mi]==null?'':(met==='sales'||met==='unit'?fY(a[mi]):fH(a[mi])))}</td>`).join('')}<td><b>${met==='sales'||met==='unit'?yen(tot):fH(tot)}</b></td></tr>`; }).join('')}
+    return `<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b></td>${MONTHS.map((_,mi)=>`<td>${pi<4?hin(`hm:${met}:${pi}:${mi}`,()=>H[met][pi][mi],v=>H[met][pi][mi]=v,{sm:true,yen:met==='sales'||met==='unit'}):(a[mi]==null?'':(met==='sales'||met==='unit'?fY(a[mi]):fH(a[mi])))}</td>`).join('')}<td><b>${met==='sales'||met==='unit'?yen(tot):fH(tot)}</b></td></tr>`; }).join('')}
   </tbody></table></div></div>`;
   // メーカー別
   const mk44S=MAKER_IDS.map(id=>C.cust[id]?sum(C.cust[id].net.all.slice(0,e)):null), mk44H=MAKER_IDS.map(id=>C.cust[id]?sum(C.cust[id].h.all.slice(0,e)):null);
@@ -1743,14 +1746,14 @@ function vHist(C){
       ctx.restore(); }}]})}</div></div>
   <div class="card" style="padding:6px 8px"><div class="tw"><table class="t histt mk"><thead><tr><th class="l">期</th>${MAKER_LB.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>
   ${P.map((p,pi)=>`<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b><div class="note" style="font-size:10.5px">売上／構成比／単価</div></td>${MAKER_IDS.map((_,j)=>{ const tt=sum(mkS(pi).map(v=>v||0)), sh=tt&&mkS(pi)[j]?`<div class="mkpct">構成比 <b>${(mkS(pi)[j]/tt*100).toFixed(1)}%</b></div>`:'<div class="mkpct">&nbsp;</div>';
-      return `<td>${pi<4?inp(`hs:${pi}:${j}`,()=>H.makerSales[pi][j],v=>H.makerSales[pi][j]=v,{sm:true,yen:true})+sh+inp(`hu:${pi}:${j}`,()=>H.makerUnit[pi][j],v=>H.makerUnit[pi][j]=v,{sm:true,yen:true}):`${mkS(pi)[j]?yen(mkS(pi)[j]):'—'}${sh}<div class="note">${mkU(pi)[j]?yen(mkU(pi)[j]):''}</div>`}</td>`; }).join('')}</tr>`).join('')}
+      return `<td>${pi<4?hin(`hs:${pi}:${j}`,()=>H.makerSales[pi][j],v=>H.makerSales[pi][j]=v,{sm:true,yen:true})+sh+hin(`hu:${pi}:${j}`,()=>H.makerUnit[pi][j],v=>H.makerUnit[pi][j]=v,{sm:true,yen:true}):`${mkS(pi)[j]?yen(mkS(pi)[j]):'—'}${sh}<div class="note">${mkU(pi)[j]?yen(mkU(pi)[j]):''}</div>`}</td>`; }).join('')}</tr>`).join('')}
   </tbody></table></div></div></div>`;
   // 外注
   const g44=gaiCalc().T;
   const gr=pi=>{ if(pi===4) return {pay:g44.A,bill:g44.B,target:null}; const x=H.gai[pi]||{}; return {pay:N(x.pay),bill:N(x.bill),target:isBlank(x.target)?null:N(x.target),raw:x}; };
   h+=`<div class="sec">外注売上 <span class="t2">山口設計への外注（44期は「外注費」ページから自動）</span></div><div class="card" style="padding:6px 8px"><div class="tw"><table class="t"><thead><tr><th class="l">期</th><th>外注支払</th><th>客先請求額</th><th>外注利益</th><th>利益率</th><th>目標利益</th><th>差額</th></tr></thead><tbody>
   ${P.map((p,pi)=>{ if(pi===0) return ''; const x=gr(pi), pf=x.bill-x.pay; const H2=H.gai[pi] ||= {pay:'',bill:'',target:''};
-    return `<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b></td>${pi<4?`<td>${inp(`hg:${pi}:p`,()=>H2.pay,v=>H2.pay=v,{sm:true,yen:true})}</td><td>${inp(`hg:${pi}:b`,()=>H2.bill,v=>H2.bill=v,{sm:true,yen:true})}</td>`:`<td>${yen(x.pay)}</td><td>${yen(x.bill)}</td>`}<td><b>${x.bill||x.pay?yen(pf):'—'}</b></td><td>${fP(div(pf,x.bill))||'—'}</td><td>${pi<4?inp(`hg:${pi}:t`,()=>H2.target,v=>H2.target=v,{sm:true,yen:true}):'—'}</td><td>${x.target!=null&&(x.bill||x.pay)?yen(pf-x.target):'—'}</td></tr>`; }).join('')}
+    return `<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b></td>${pi<4?`<td>${hin(`hg:${pi}:p`,()=>H2.pay,v=>H2.pay=v,{sm:true,yen:true})}</td><td>${hin(`hg:${pi}:b`,()=>H2.bill,v=>H2.bill=v,{sm:true,yen:true})}</td>`:`<td>${yen(x.pay)}</td><td>${yen(x.bill)}</td>`}<td><b>${x.bill||x.pay?yen(pf):'—'}</b></td><td>${fP(div(pf,x.bill))||'—'}</td><td>${pi<4?hin(`hg:${pi}:t`,()=>H2.target,v=>H2.target=v,{sm:true,yen:true}):'—'}</td><td>${x.target!=null&&(x.bill||x.pay)?yen(pf-x.target):'—'}</td></tr>`; }).join('')}
   </tbody></table></div></div>`;
   return h;
 }
@@ -2255,6 +2258,7 @@ function bindEvents(){
     if(el=q('[data-dact]')){ const d=UI.drawer, c=S.customers.find(x=>x.id===d.cid); if(el.dataset.dact==='dup'){ snapshot(); c.rows.splice(d.i+1,0,clone(c.rows[d.i])); save(); UI.drawer={...d,i:d.i+1}; toast('複製しました'); return render(); } if(el.dataset.dact==='del'){ const r0=c.rows[d.i]; confirmBox('この案件を削除しますか？',`${r0.name||'(物件名なし)'}${r0.no?'（'+r0.no+'）':''}\n担当：${r0.tanto||'—'}\n\n入力済みの出来高・請求額もまとめて消えます。`).then(ok=>{ if(!ok) return; snapshot(); c.rows.splice(d.i,1); save(); toast('削除しました（元に戻すで復元できます）'); closeDrawer(); }); return; } }
     if(t.id==='ipsTog'){ UI.ipsOpen=!UI.ipsOpen; $('#ipsBox')?.classList.toggle('open',UI.ipsOpen); if(UI.ipsOpen) $('#ipsBox .fi')?.focus(); return; }
     { const mb=t.closest('[data-mrpdf]'); if(mb){ makeMrPdf(mb.dataset.mrpdf.split(',')); return; } }
+    if(t.closest('[data-hedit]')){ HEDIT=!HEDIT; ANIM=false; render(); return; }
     { const gb=t.closest('[data-gmpdf]'); if(gb){ makeGmPdf(+gb.dataset.gmpdf); return; } }
     { const pb=t.closest('[data-pdf]'); if(pb){ makePdf(pb.dataset.pdf.split(',')); return; } }
     { const sb=t.closest('[data-s21]'); if(sb){ openS21(sb.dataset.s21); return; } }
