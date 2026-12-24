@@ -289,6 +289,7 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .pdfp .pt tr.sm td{background:#f1f5f9;font-weight:800;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1}
 .pdfp .pt tr.sm:last-child td{background:#e0e7ff;border-bottom:2px solid #4f46e5}
 .pdfp .p{color:#2563eb;font-weight:700}.pdfp .n{color:#e11d48;font-weight:700}
+.pdfp .pbot .pch{display:flex;flex-direction:column;min-width:0;min-height:0}
 .pdfp .pbot{display:flex;gap:10px;flex:1;min-height:0}.pdfp .pch{flex:1;border:1px solid #e2e8f0;border-radius:9px;padding:6px 10px 4px}.pdfp .pmemo{width:300px;border:1px solid #e2e8f0;border-radius:9px;padding:6px 10px;font-size:9px;overflow:hidden}
 .pdfp .pmemo p{margin:2px 0 6px;white-space:pre-wrap;color:#334155;line-height:1.5}
 .pdfp .pct{font-size:10.5px;font-weight:800;color:#0f172a;margin-bottom:2px}.pdfp .pct span{font-size:8.5px;font-weight:500;color:#64748b;margin-left:10px}
@@ -304,10 +305,12 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .pdfp .chip2{display:inline-block;font-size:8.6px;font-weight:800;padding:1px 7px;border-radius:10px;margin-left:auto}.pdfp .chip2.ok{background:#dcfce7;color:#15803d}.pdfp .chip2.wn{background:#fef3c7;color:#b45309}.pdfp .chip2.ng{background:#ffe4e6;color:#be123c}
 .pdfp .p2t .chip2{margin:0}.pdfp .lab .p2n{display:flex;flex-direction:column;margin:2px 0 3px}.pdfp .lab .p2n b{font-size:20px;font-weight:800;color:#0f172a;line-height:1.1}.pdfp .lab .p2n b small{font-size:11px;color:#64748b;margin-left:2px}
 .pdfp .lab .p2n span{font-size:9px;color:#475569}.pdfp .p2y{font-size:8.8px;color:#475569;background:#f8fafc;border-radius:6px;padding:3px 6px;margin-bottom:4px}.pdfp .p2x{font-size:9.3px;line-height:1.5;color:#1e293b}.pdfp .p2w{font-size:8.8px;color:#64748b;margin-top:3px;line-height:1.45}
+.pdfp .p2stack{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pdfp .p2cause{border-color:#fda4af;background:#fff8f8}.pdfp .p2cause .p2h{border-left-color:#e11d48;margin-bottom:3px}
-.pdfp .ctxt{font-size:9.2px;line-height:1.45;color:#1e293b;white-space:pre-wrap;column-count:2;column-gap:22px;border-radius:5px;outline:none;cursor:text}.repwrap .ctxt:hover{background:#fff1f2}.repwrap .ctxt:focus{background:#fff;box-shadow:0 0 0 2px #fb7185}
+.pdfp .ctxt{font-size:9px;line-height:1.29;color:#1e293b;white-space:pre-wrap;border-radius:5px;outline:none;cursor:text}.repwrap .ctxt:hover{background:#fff1f2}.repwrap .ctxt:focus{background:#fff;box-shadow:0 0 0 2px #fb7185}
 .pdfp .creset{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;font-size:8.5px;padding:1px 7px;cursor:pointer;color:#475569}
 .pdfp.p2.hasc{gap:6px}.pdfp.p2.hasc .p2c{padding-top:5px;padding-bottom:5px}.pdfp.p2.hasc .p2c ul{line-height:1.42}.pdfp.p2.hasc .p2t td{padding-top:1.3px;padding-bottom:1.3px}.pdfp.p2.hasc .lab .p2n b{font-size:16px}.pdfp.p2.hasc .p2y{margin-bottom:2px;padding:2px 6px}.pdfp.p2.hasc .p2x{line-height:1.35}
+.pdfp.p2.hasc .p2w{display:none}.pdfp.p2.hasc .lab .p2t td{padding-top:.8px;padding-bottom:.8px}.pdfp.p2.hasc .lab .p2n b{font-size:15px}.pdfp.p2.hasc .p2cause .p2h{margin-bottom:1px}
 .pdfp .ot .p2n{flex-direction:row;align-items:baseline;gap:10px}.pdfp .k36{margin-top:4px}
 
 .l3t td,.l3t th{padding:6px 6px;font-size:11.5px}.l3t th.g44,.l3t td.g44{background:rgba(91,91,240,.06)}.l3t th.g43,.l3t td.g43{background:rgba(148,163,184,.10)}.l3t td.wn{color:#c27c00;font-weight:700}.l3t td.neg{color:var(--ng);font-weight:700}.l3c .cmh{background:var(--accs)}
@@ -479,7 +482,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v72</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v78</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1364,12 +1367,7 @@ function vSales(C){
   h+=`<div class="sec">客先別の時間単価 <span class="t2">${key==='all'?'全体':'グループ'+key}・実質計÷出来高</span></div><div class="card" style="padding:6px 8px"><table class="t"><thead><tr><th class="l">客先</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}<th>44期</th></tr></thead><tbody>`;
   for(const c of design){ const cc=C.cust[c.id]; h+=`<tr><td class="l">${cuBadge(c.id)}</td>${MONTHS.map((_,mi)=>{const u=div(cc.net[key][mi],cc.h[key][mi]);return `<td>${u?`<span style="color:${u>=s.tp?'var(--ok)':u>=s.tp*.85?'#c27c00':'var(--ng)'};font-weight:700">${Math.round(u).toLocaleString()}</span>`:'<span style="color:var(--faint)">·</span>'}</td>`;}).join('')}<td>${upChip(div(sum(cc.net[key]),sum(cc.h[key])),s.tp)}</td></tr>`; }
   h+=`</tbody></table></div>`;
-  // メモ
-  h+=`<div class="sec">要因メモ <span class="t2">月度ごとの差額要因など（月度を選んで入力。過去の月度も追加できます。月次レポートにはその月度のメモが載ります）</span><span class="sp"></span><button class="btn" id="addMemo">${ic('plus',14)}メモを追加</button></div><div class="card">`;
-  const memoOrd=S.settings.memo.map((m,i)=>i).sort((a,b)=>{ const x=S.settings.memo[a].mi, y=S.settings.memo[b].mi; return (x==null?99:x)-(y==null?99:y)||a-b; });
-  memoOrd.forEach(i=>{ const m=S.settings.memo[i]; h+=`<div class="memo"><div style="display:flex;gap:8px;margin-bottom:6px;align-items:center"><div style="flex:0 0 150px">${sel('memo:m:'+i,()=>m.mi==null?'':m.mi,v=>m.mi=v===''?null:+v,[['','月度を選択'],...MONTHS.map((mm,mi)=>[mi,`${KI}期 ${mm}度`])])}</div>${inp('memo:t:'+i,()=>m.title,v=>m.title=v,{text:true,ph:'見出し（例：村上Gr：足りなかった要因）'})}<button class="btn dng" data-delmemo="${i}">${ic('trash',14)}</button></div><textarea class="ft" data-memo="${i}" placeholder="内容">${esc(m.text)}</textarea></div>`; });
-  if(!S.settings.memo.length) h+='<div class="empty">メモはまだありません</div>';
-  return h+'</div>';
+  return h;
 }
 
 /* =========================================================
@@ -1735,7 +1733,6 @@ function pdfPage(key,C){
   const sg=(v,f)=>v==null||!isFinite(v)?'—':`<span class="${v>=0?'p':'n'}">${v>=0?'+':'−'}${f(Math.abs(v))}</span>`;
   const cum=sum(s.rows.slice(0,e).map(x=>x.F)), cumT=cum-s.over;
   const kp=(l,v,sub,cls='')=>`<div class="pk ${cls}"><span>${l}</span><b>${v}</b><em>${sub||''}</em></div>`;
-  const memos=S.settings.memo.filter(m=>(m.mi!=null? m.mi===cm : (m.title.includes(MONTHS[cm]+'度')||m.title.includes(MONTHS[cm])))&&(key==='all'||m.title.includes(key==='A'?'村上':'長尾')||!/村上|長尾/.test(m.title)));
   let h=`<div class="pdfp"><div class="ph"><div><div class="pey">MONTHLY REPORT ・ 2-1 売上集計表</div><h1>施工グループ 44期 ${MONTHS[cm]}度 月次レポート　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>経過 ${C.elapsed}/12か月</div></div>
   <div class="pks">${kp('累計売上（9月〜'+MONTHS[e-1]+'度）',y(cum),`年間目標 ${y(s.target)}`,'main')}${kp('累計達成率',pc(s.rows[e-1]?.K),`目標達成率 ${pc(s.rows[e-1]?.L)}`)}${kp('目標超過額（累計）',sg(s.over,v=>'¥'+Math.round(v).toLocaleString()),`ここまでの目標 ${y(cumT)} ・ ${hh(s.overH)}h 相当`,s.over>=0?'ok':'ng')}${kp(MONTHS[cm]+'度 売上',y(r.F),`目標 ${y(r.G)} ・ 差 ${r.H>=0?'+':'−'}¥${Math.round(Math.abs(r.H)).toLocaleString()}`)}${kp(MONTHS[cm]+'度 設計単価',y(r.I),`目標単価 ${y(s.tp)}`)}${kp(MONTHS[cm]+'度 設計出来高',hh(r.J)+'<small>h</small>',`繰越時間 ${hh(r.Q)}h`)}</div>
   <div class="pbase"><span>売上目標 <b>${y(s.target)}</b></span><span>目標単価（設計） <b>${y(s.tp)}</b></span><span>目標出来高時間（設計） <b>${hh(s.tgtHours)}h</b></span><span>目標売上（設計） <b>${y(s.tgtDesign)}</b></span><span>SC単価 <b>${y(+s.sc.price||0)}</b></span><span>SC出来高時間（想定） <b>${hh(+s.sc.hours||0)}h</b></span><span>SC売上（想定） <b>${y(s.scPlan)}</b></span></div>
@@ -1744,8 +1741,7 @@ function pdfPage(key,C){
     return `<tr class="${sm?'sm':''} ${fut?'fut':''} ${cur?'cur':''}"><td class="l">${lab}</td><td>${x.days}</td><td>${y(x.D)}</td><td>${y(x.E)}</td><td class="b">${y(x.F)}</td><td>${y(x.G)}</td><td>${sg(x.H,v=>'¥'+Math.round(v).toLocaleString())}</td><td>${x.I?y(x.I):'—'}</td><td>${hh(x.J)}</td><td class="b">${pc(x.K)}</td><td>${pc(x.L)}</td><td>${sm?'':hh(x.Q)}</td><td>${sm?'':sg(x.R,hh)}</td><td>${sm?'':(key==='all'?hh(x.prevQ):'-')}</td>${(()=>{ if(sm) return '<td></td><td></td><td></td><td></td>'; const ex=s21Ext(s,mi,fut), pf=v=>(v*100).toFixed(1)+'%', q=v=>v==null?'—':sg(v,pf); return `<td>${q(ex.mon)}</td><td>${q(ex.mcarry)}</td><td>${sg(x.T,pf)}</td><td>${q(ex.carry)}</td>`; })()}</tr>`; };
   s.rows.forEach((x,mi)=>{ h+=line(MONTHS[mi],x,false,mi); if(mi===5) h+=line('上期合計',s.h1,true); });
   h+=line('下期合計',s.h2,true)+line('合計',s.tot,true)+`</tbody></table>
-  <div class="pbot"><div class="pch"><div class="pct">44期 ${key==='all'?'':PDF_SC[key][0]+' '}売上推移<span>●累計達成率（売上実績）　┅目標達成率（目標売上）　■${MONTHS[cm]}度</span></div><div style="position:relative;height:170px"><canvas class="pcv"></canvas></div></div>
-  ${memos.length?`<div class="pmemo"><div class="pct">要因メモ</div>${memos.slice(0,3).map(m=>`<div><b>${esc(m.title||(MONTHS[cm]+'度'))}</b><p>${esc(m.text)}</p></div>`).join('')}</div>`:''}</div>
+  <div class="pbot"><div class="pch"><div class="pct">44期 ${key==='all'?'':PDF_SC[key][0]+' '}売上推移<span>●累計達成率（売上実績）　┅目標達成率（目標売上）　■${MONTHS[cm]}度</span></div><div style="position:relative;flex:1;min-height:0"><canvas class="pcv"></canvas></div></div></div>
   <div class="pft">施工グループ 売上・労務管理APP ／ 元Excel「2-1.売上集計表」と同じ計算</div></div>`;
   return h;
 }
@@ -1799,21 +1795,34 @@ function causeAuto(key,C,D){
   const man=v=>(Math.round(Math.abs(v)/1e3)/10).toLocaleString('ja-JP')+'万円', yn=v=>'¥'+Math.round(v).toLocaleString(), h1=v=>(Math.round(v*10)/10).toLocaleString('ja-JP',{minimumFractionDigits:1});
   const inG=name=>{ const g=grp(name,cm); return key==='all'?(g==='A'||g==='B'):g===key; };
   const Jt=(s.tgtHours||0)*days[cm]/totalDays, mU=(r.I!=null&&tp)?(r.I-tp)*r.J:0, mH=tp?(r.J-Jt)*tp:0;
-  if(mU<0){
+  const F=[]; // F＝売上を押し下げた要因（①②③…と番号を付け、式を示して合計する）
+  // 式の数字をそのまま掛けて検算できるように、時間は小数2桁・単価は1円単位にそろえる
+  const h2=v=>(Math.round(v*100)/100).toLocaleString('ja-JP',{minimumFractionDigits:2,maximumFractionDigits:2}), rh=v=>Math.round(v*100)/100;
+  const en=v=>'−'+Math.round(v).toLocaleString('ja-JP')+'円';
+  const au=Math.round(r.I||tp); // 今月平均単価（その月の設計単価）
+  const byH=(tl,t,al,a,d)=>({v:rh(d)*au,t:`　${tl} ${h2(t)}h に対して${al} ${h2(a)}h　差分 ${h2(d)}h × 今月平均単価 ${yn(au)} ＝ ${en(rh(d)*au)}`});
+  if(tp){
+    const tpr=Math.round(tp);
     // 同じ受注Noは1案件として合算し、影響額10万円以上だけ載せる
     const g={}; for(const c of S.customers){ if(c.kind==='sc') continue; for(const x of c.rows){ const h=N(x.m[cm][0]); if(h<=0||!inG(x.tanto)) continue; const o=g[c.id+'|'+(x.no||x.name)] ||= {name:x.name,h:0,net:0,exp:0}; o.h+=h; o.net+=rowNet(x,cm); o.exp+=N(x.m[cm][2]); } }
-    const pj=Object.values(g).map(o=>({...o,u:o.net/o.h,d:(tp-o.net/o.h)*o.h})).filter(o=>o.d>=100000).sort((a,b)=>b.d-a.d);
-    L.push(`■ 単価の低さ（約${man(mU)}）：設計単価 ${yn(r.I)}／目標 ${yn(tp)}`);
-    for(const q of pj.slice(0,3)) L.push(`　・${q.name||'(物件名なし)'}${q.exp>0?'（現場調査あり）':''} 単価 ${yn(q.u)}・${h1(q.h)}h → 約${man(q.d)}`);
-    if(pj.length>3) L.push(`　・ほか${pj.length-3}件`);
-    if(!pj.length) L.push('　・影響額10万円以上の案件はありません');
+    const pj=Object.values(g).map(o=>({...o,u:o.net/o.h})).map(o=>({...o,d:(tpr-Math.round(o.u))*rh(o.h)})).filter(o=>o.d>=100000).sort((a,b)=>b.d-a.d);
+    // ① は低単価案件そのものを要因にする（月の平均単価は結果なので要因にしない）
+    const pl=pj.slice(0,8).map(q=>`　・${q.name||'(物件名なし)'}${q.exp>0?'（現場調査あり）':''}　（${yn(tpr)}−${yn(q.u)}）×${h2(q.h)}h＝${en(q.d)}`);
+    if(pj.length>8) pl.push(`　・ほか${pj.length-8}件　${en(sum(pj.slice(8).map(q=>q.d)))}`);
+    if(pl.length) F.push({n:'単価の低さ（低単価案件）',v:sum(pj.map(q=>q.d)),l:pl});
   }
-  if(mH<0) L.push(`■ 出来高時間の少なさ（約${man(mH)}）：${h1(r.J)}h／目標 ${h1(Jt)}h（${h1(r.J-Jt)}h）`);
   const gx=month.act.gen-month.tgt.gen;
-  if(gx>0){ const who=month.per.map(x=>({n:x.m.name,d:x.a.gen-x.t.gen})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3).map(x=>`${x.n} +${h1(x.d)}h`).join('、');
-    L.push(`■ 一般時間の多さ：${h1(month.act.gen)}h／目標 ${h1(month.tgt.gen)}h（+${h1(gx)}h、出来高なら約${man(gx*tp)}分）`); if(who) L.push(`　・超過が大きい人：${who}`); }
-  if(r.R>0) L.push(`■ 繰越時間の多さ：前月より +${h1(r.R)}h（残高 ${h1(r.Q)}h、約${man(r.R*(r.I||tp))}分が当月の売上に未反映）`);
-  if(!L.length) L.push('■ 自動で特定できる原因はありません。内容を入力してください。');
+  if(gx>0){ const x=byH('目標',month.tgt.gen,'実績',month.act.gen,gx);
+    const who=month.per.map(x=>({n:x.m.name,d:x.a.gen-x.t.gen})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3).map(x=>`${x.n} +${h1(x.d)}h`).join('、');
+    F.push({n:'一般時間の多さ',v:x.v,l:who?[x.t,`　・超過が大きい人：${who}`]:[x.t]}); }
+  if(r.R>0){ const x=byH('前月の繰越',r.Q-r.R,'当月',r.Q,r.R); F.push({n:'繰越時間の多さ',v:x.v,l:[x.t]}); }
+  // 出来高時間の少なさは一般時間の多さと結果的に同じ内容のため、番号・合計には入れず一般時間の直後に※で添える
+  const jn=mH<0?`　※目標 ${h2(Jt)}h に対して ${h2(r.J)}h（−${h2(rh(Jt)-rh(r.J))}h）`:'';
+  if(jn){ const g=F.find(f=>f.n==='一般時間の多さ'); if(g) g.l.push(jn); }
+  F.forEach((f,i)=>L.push(`${'①②③④'[i]} ${f.n}　−${man(f.v)}`,...f.l));
+  if(F.length) L.push(`合計　−${man(sum(F.map(f=>f.v)))}　※推定のため、不足額とは一致しません`);
+  else L.push('自動で特定できる原因はありません。内容を入力してください。');
+  if(jn && !F.some(f=>f.n==='一般時間の多さ')) L.splice(L.length-(F.length?1:0),0,jn); // 一般時間の超過がない月は合計の前に置く
   return L.join('\n');
 }
 function causeBox(key,C,D){
@@ -1821,7 +1830,7 @@ function causeBox(key,C,D){
   if(D.cm>=D.e||!(r.H<=-CAUSE_GAP)) return '';
   const id=D.cm+':'+key, saved=(S.settings.cause||{})[id], txt=saved!=null?saved:causeAuto(key,C,D);
   return `<div class="p2c p2cause"><div class="p2h">売上が ¥${Math.round(-r.H).toLocaleString()} 下回った原因<span class="t">${saved!=null?'編集済み':'自動推定'}・文章はクリックして書き換えできます</span>${saved!=null?`<button class="creset noprint" data-html2canvas-ignore data-causereset="${id}">自動の文に戻す</button>`:''}</div>
-    <div class="ctxt" contenteditable="true" spellcheck="false" data-cause="${id}">${esc(txt)}</div></div>`;
+    <div class="ctxt" contenteditable="true" spellcheck="false" data-cause="${id}">${esc(txt.replace(/\n+$/,''))}\n\n\n</div></div>`;
 }
 if(!window._cause){ window._cause=true;
   const commit=el=>{ const id=el.dataset.cause, v=el.innerText.replace(/\n+$/,''); if(v===el.dataset.orig) return; snapshot(); (S.settings.cause ||= {})[id]=v; el.dataset.orig=v; save(); toast('原因を保存しました'); };
@@ -1884,8 +1893,7 @@ function pdfPage2(key,C){
   const cbox=causeBox(key,C,D);
   return `<div class="pdfp p2${cbox?' hasc':''}"><div class="ph"><div><div class="pey">MONTHLY REPORT ・ 考察</div><h1>施工グループ 44期 ${MONTHS[cm]}度 月次レポート　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}　― 考察</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>2 / 2</div></div>
   <div class="p2g2"><div class="p2c"><div class="p2h">年間を通しての売上と単価の推移</div><ul>${yr}</ul></div><div class="p2c"><div class="p2h">${MONTHS[cm]}度の売上と単価</div><ul>${mo}</ul></div></div>
-  ${cbox}
-  <div class="p2g2"><div class="p2c"><div class="p2h">高単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥8,000以上（案件ページと同じ条件）</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥4,999以下（案件ページと同じ条件）</span></div>${pjT(D.lo,'n')}</div></div>
+  <div class="${cbox?'p2g2 p2mid':'p2g2'}">${cbox?'<div class="p2stack">':''}<div class="p2c"><div class="p2h">高単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥8,000以上（案件ページと同じ条件）</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${MONTHS[cm]}度・出来高100h以上・単価¥4,999以下（案件ページと同じ条件）</span></div>${pjT(D.lo,'n')}</div>${cbox?'</div>':''}${cbox}</div>
   <div class="p2g4">${lcard('tot')}${lcard('dk')}${lcard('gen')}<div class="p2c lab ot"><div class="p2h">残業時間と36協定<span class="chip2 ${month.act.ot<=month.tgt.ot?'ok':'ng'}" title="当月実績÷当月目標">目標比 ${pc(div(month.act.ot,month.tgt.ot))}</span></div>
     <div class="p2n"><b>${hh(month.act.ot)}<small>h</small></b><span>目標 ${hh(month.tgt.ot)}h ・ ${sgH(month.act.ot-month.tgt.ot)} ・ 1人平均 ${hh(div(month.act.ot,month.n))}h</span></div><div class="p2x">${otTxt}</div><div class="p2y">協定年度累計・45h以上の回数は、協定年度（11月度〜翌10月度）の値</div>${k36}</div></div>
   <div class="pft">労務の各カード右上の％（目標比）＝当月実績÷当月目標（全員の合計）。表の「差」は当月実績−当月目標、「今期累計差」は9月〜${MONTHS[cm]}度の合計の差。<br>目標：売上・単価・設計出来高は「2-1 売上集計表」の設定、労務時間は1人1か月の目標（シミュレーションの前提）× 在籍人数（${month.n}人）。36協定：月45h・年360h（原則）、特別条項は月100h未満・2〜6か月平均80h以内・年720h以内・45h超は年6回まで（協定年度は11月度〜翌10月度）。</div></div>`;
@@ -2064,7 +2072,7 @@ function vSet(C){
   <div class="grid g2"><div class="card"><h3>データの保存と取り込み</h3><div class="note" style="margin-bottom:12px">入力は自動でこのPCのブラウザに保存されます。別のPCに移す・バックアップするときはファイルに書き出してください。</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="bSave">${ic('dl',15)}データを書き出す（JSON）</button><button class="btn" id="bLoad">${ic('ul',15)}データを読み込む</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="bImport">${ic('ul',15)}元のExcel（.xlsm）から取り込む</button><button class="btn" id="bExport">${ic('dl',15)}Excelに書き出す</button></div>
-    <div class="note" style="margin-top:12px">Excel取込は「44期_施工Gr売上_労務集計表」と同じレイアウトのファイルから入力値を読み込み、今の内容を置き換えます（要因メモは残します）。</div>
+    <div class="note" style="margin-top:12px">Excel取込は「44期_施工Gr売上_労務集計表」と同じレイアウトのファイルから入力値を読み込み、今の内容を置き換えます。</div>
     <div style="margin-top:14px"><button class="btn dng" id="bReset">初期データに戻す</button></div></div>
   <div class="card"><h3>SC単価と出勤日数</h3><div class="fg fg3">${['all','A','B'].map(g=>`<label class="fl"><span>SC単価（${g==='all'?'全体':'Gr'+g}）</span>${inp('set:scp:'+g,()=>st.sc[g].price,v=>st.sc[g].price=N(v),{yen:true})}</label>`).join('')}${['all','A','B'].map(g=>`<label class="fl"><span>SC想定時間（${g==='all'?'全体':'Gr'+g}）</span>${inp('set:sch:'+g,()=>st.sc[g].hours,v=>st.sc[g].hours=N(v))}</label>`).join('')}</div>
     <div class="note" style="margin:14px 0 8px">出勤日数（年間 ${sum(st.workDays)}日）</div><div class="fg" style="grid-template-columns:repeat(6,1fr);gap:8px">${MONTHS.map((m,mi)=>`<label class="fl"><span>${m}</span>${inp('set:wd:'+mi,()=>st.workDays[mi],v=>st.workDays[mi]=N(v),{sm:true})}</label>`).join('')}</div></div></div>
@@ -2132,7 +2140,6 @@ function bindEvents(){
     if(el=q('[data-jump-input]')){ UI.member=el.dataset.jumpInput; UI.drawer=null; return go('input'); }
     if(el=q('[data-delmem]')){ const n=el.dataset.delmem; confirmBox('担当者を削除しますか？',`「${n}」を担当者から削除します。\n入力済みの時間データは残ります。`).then(ok=>{ if(!ok) return; snapshot(); S.members=S.members.filter(m=>m.name!==n); save(); UI.drawer=null; render(); toast('削除しました（元に戻すで復元できます）'); }); return; }
     if(el=q('[data-dact]')){ const d=UI.drawer, c=S.customers.find(x=>x.id===d.cid); if(el.dataset.dact==='dup'){ snapshot(); c.rows.splice(d.i+1,0,clone(c.rows[d.i])); save(); UI.drawer={...d,i:d.i+1}; toast('複製しました'); return render(); } if(el.dataset.dact==='del'){ const r0=c.rows[d.i]; confirmBox('この案件を削除しますか？',`${r0.name||'(物件名なし)'}${r0.no?'（'+r0.no+'）':''}\n担当：${r0.tanto||'—'}\n\n入力済みの出来高・請求額もまとめて消えます。`).then(ok=>{ if(!ok) return; snapshot(); c.rows.splice(d.i,1); save(); toast('削除しました（元に戻すで復元できます）'); closeDrawer(); }); return; } }
-    if(el=q('[data-delmemo]')){ const i=+el.dataset.delmemo; confirmBox('このメモを削除しますか？','削除したメモは「元に戻す」で復元できます。').then(ok=>{ if(ok) change(()=>S.settings.memo.splice(i,1)); }); return; }
     if(t.id==='ipsTog'){ UI.ipsOpen=!UI.ipsOpen; $('#ipsBox')?.classList.toggle('open',UI.ipsOpen); if(UI.ipsOpen) $('#ipsBox .fi')?.focus(); return; }
     { const mb=t.closest('[data-mrpdf]'); if(mb){ makeMrPdf(mb.dataset.mrpdf.split(',')); return; } }
     { const pb=t.closest('[data-pdf]'); if(pb){ makePdf(pb.dataset.pdf.split(',')); return; } }
@@ -2150,7 +2157,6 @@ function bindEvents(){
     if(t.id==='pact'){ UI.active=!UI.active; ANIM=false; return render(); }
     if(t.id==='prevMem'||t.id==='nextMem'){ const vm=VM(), i=vm.findIndex(m=>m.name===UI.member); const j=(i+(t.id==='nextMem'?1:-1)+vm.length)%vm.length; UI.member=vm[j].name; ANIM=false; render(); setTimeout(()=>document.querySelector('.fi')?.focus(),0); return; }
     if(t.closest('#addMem')){ periodAsk({title:'メンバーを追加',msg:'基本情報と入社した期・月度を入力してください。入社月度より前には表示されません。',ki:KI,mi:UI.cm,ok:'追加する',info:true},(jk,jm,inf)=>{ if(jk==null||!inf) return; snapshot(); const n=inf.name, i=''; (()=>{ const nm={name:n,cat:inf.cat,group:inf.group,months:blank12(),note:'',price:'',sc:inf.sc,joinKi:jk,joinMi:jm}; const at=S.members.findIndex(m=>m.name===MEM_LAST); if(at<0) S.members.push(nm); else S.members.splice(at,0,nm); })(); ensurePerson(S,n+i); save(); if(actAt(memberOf(n+i),UI.cm)) openMem(n+i); else { ANIM=false; render(); toast(`${kiTxt(jk,jm)}入社で追加しました。その月度を選ぶと表示されます`); } }); return; }
-    if(t.closest('#addMemo')) return change(()=>S.settings.memo.push({mi:UI.cm,title:'',text:''}));
     if(t.closest('#bSave')) return saveJson();
     if(t.closest('#bLoad')) return $('#fileJson').click();
     if(t.closest('#bImport')) return $('#fileXlsx').click();
@@ -2183,7 +2189,6 @@ function bindEvents(){
     if(t.id==='ptanto'){ UI.tanto=t.value; ANIM=false; render(); }
     if(t.id==='psort'){ UI.sort=t.value; ANIM=false; render(); }
     if(t.dataset.rng){ if(!WI) save(); const y=$('#page').scrollTop; ANIM=false; render(); $('#page').scrollTop=y; return; }
-    if(t.dataset.memo!==undefined){ snapshot(); S.settings.memo[+t.dataset.memo].text=t.value; save(); toast('メモを保存しました'); }
   });
   $('#page').addEventListener('mousedown',e=>{ if(e.target.dataset?.rng && !WI){ snapshot(); } });
   $('#palIn').addEventListener('input',()=>{ palIdx=0; palSearch(); });
@@ -2200,7 +2205,7 @@ function bindEvents(){
   });
   $('#fileJson').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d.members||!d.customers) throw 0; if(!confirm('今の内容を読み込んだデータで置き換えます。よろしいですか？')) return; change(()=>{S=normalize(d);}); toast('読み込みました'); }catch(_){ alert('このアプリのデータファイルではありません'); } }; rd.readAsText(f); };
   $('#fileXlsx').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; if(typeof XLSX==='undefined'){ alert('Excel読込用のライブラリを読み込めませんでした（ネット接続を確認してください）'); return; }
-    const rd=new FileReader(); rd.onload=()=>{ try{ const wbk=XLSX.read(rd.result,{type:'array',cellFormula:true}); const d=extraFromWorkbook(wbk,fromWorkbook(wbk)); if(!confirm(`担当者 ${d.members.length}名・案件 ${d.customers.reduce((s,c)=>s+c.rows.length,0)}件を読み込みました。\n今の内容をExcelの内容で置き換えます。よろしいですか？（要因メモは残します）`)) return; change(()=>{ const memo=S.settings.memo; S=normalize(d); if(memo?.length) S.settings.memo=memo; }); toast('Excelから取り込みました'); }catch(err){ alert('取り込めませんでした：'+err.message); } }; rd.readAsArrayBuffer(f); };
+    const rd=new FileReader(); rd.onload=()=>{ try{ const wbk=XLSX.read(rd.result,{type:'array',cellFormula:true}); const d=extraFromWorkbook(wbk,fromWorkbook(wbk)); if(!confirm(`担当者 ${d.members.length}名・案件 ${d.customers.reduce((s,c)=>s+c.rows.length,0)}件を読み込みました。\n今の内容をExcelの内容で置き換えます。よろしいですか？`)) return; change(()=>{ const memo=S.settings.memo; S=normalize(d); if(memo?.length) S.settings.memo=memo; }); toast('Excelから取り込みました'); }catch(err){ alert('取り込めませんでした：'+err.message); } }; rd.readAsArrayBuffer(f); };
 }
 function saveJson(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})); const d=new Date(),p=n=>String(n).padStart(2,'0'); a.download=`施工Gr売上労務_データ_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`; a.click(); toast('データを書き出しました'); }
 function exportXlsx(){
