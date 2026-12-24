@@ -2,7 +2,7 @@
    アプリ本体は毎回ネットから最新を取り（オフライン時は控えを表示）、
    グラフ・Excel用のライブラリは一度取ったら控えを使います。
    スプレッドシート（GAS）との通信には手を出しません。 */
-const VER = 'v82';
+const VER = 'v84';
 const CACHE = 'sekou-uriage-roumu-' + VER;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {

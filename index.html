@@ -89,6 +89,8 @@ main{display:flex;flex-direction:column;min-width:0;height:100vh}
 .card h3 .t2{font-weight:500;color:var(--mute);font-size:12px}
 .card h3 .r{margin-left:auto;font-weight:500}
 .sec{margin:26px 0 10px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:10px}
+.vsleg{display:flex;gap:16px;font-size:12.5px;font-weight:600;color:var(--ink2);margin:-4px 0 6px}.vsleg span{display:inline-flex;align-items:center;gap:6px}.vsleg i{width:13px;height:13px;border-radius:4px}.vsleg u{width:20px;height:0;border-top:3px solid var(--ink)}
+.hsw{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}.hsw b{font-size:13px;color:var(--ink2);margin-right:4px}.hsw button{font:inherit;font-size:14px;font-weight:700;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer}.hsw button:hover{border-color:var(--acc);color:var(--acc)}.hsw button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .sec .t2{font-size:12px;color:var(--mute);font-weight:500}
 .hero{background:radial-gradient(120% 140% at 0% 0%,#2a2f8f 0%,#14193d 55%,#0d1229 100%);color:#fff;border:0;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(34,195,230,.35),transparent 65%)}
@@ -498,7 +500,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v82</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v84</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1010,7 +1012,7 @@ const BARVAL={id:'barVal',defaults:{digits:1,size:10.5},afterDatasetsDraw(ch,_a,
   const dg=o.digits??1;
   for(const g of Object.values(groups)){ const n=ch.data.labels.length;
     for(let k=0;k<n;k++){ let tot=0,top=Infinity,x=null; for(const {d,m} of g){ const v=+d.data[k]; const el=m.data[k]; if(!el||!isFinite(v)||!v) continue; tot+=v; top=Math.min(top,el.y); x=el.x; }
-      if(x==null||!tot) continue; ctx.fillText((Math.round(tot*10**dg)/10**dg).toLocaleString('ja-JP',{maximumFractionDigits:dg}),x,top-3); } }
+      if(x==null||!tot) continue; ctx.fillText((o.pre||'')+(Math.round(tot*10**dg)/10**dg).toLocaleString('ja-JP',{maximumFractionDigits:dg})+(o.suf||''),x,top-3); } }
   ctx.restore(); }};
 let _bvReg=false;
 function confirmBox(title,msg,ok='削除する'){ return new Promise(res=>{ const w=$('#cfm'); $('#cfmT').textContent=title; $('#cfmM').textContent=msg; $('#cfmOk').textContent=ok; w.classList.add('on'); setTimeout(()=>$('#cfmNo').focus(),0);
@@ -1361,6 +1363,17 @@ function memDrawer(C,name){
 /* =========================================================
    売上分析
    ========================================================= */
+// 月ごとの実績を棒で、その月の目標を棒の上の横線で示す。目標以上＝緑、未満＝赤。棒の上に実績と目標との差を書く
+const VSLEG='<div class="vsleg"><span><i style="background:#10b981"></i>目標以上</span><span><i style="background:#f43f5e"></i>目標未満</span><span><u></u>目標</span></div>';
+function vsTarget(vals,tg,f){ const ok=vals.map((v,i)=>v!=null&&v>=tg[i]);
+  return {type:'bar',data:{labels:MONTHS,datasets:[{label:'実績',data:vals,backgroundColor:ok.map(o=>o?'#10b981':'#f43f5e'),borderRadius:6,maxBarThickness:52}]},
+    options:{maintainAspectRatio:false,layout:{padding:{top:6}},plugins:{barVal:false,legend:{display:false},tooltip:{callbacks:{label:c=>'実績 '+f(c.parsed.y),afterLabel:c=>'目標 '+f(tg[c.dataIndex])}}},scales:{x:{grid:{display:false},ticks:{font:{size:12.5,weight:600}}},y:{min:0,suggestedMax:Math.max(...vals.map(v=>v||0),...tg)*1.22,ticks:{maxTicksLimit:6,callback:v=>f(v)}}}},
+    plugins:[{id:'vsT',afterDatasetsDraw(ch){ const {ctx}=ch, x=ch.scales.x, y=ch.scales.y, w=(ch.chartArea.right-ch.chartArea.left)/12, ink=css('--ink')||'#111'; ctx.save();
+      tg.forEach((t,i)=>{ const cx=x.getPixelForValue(i), ty=y.getPixelForValue(t); ctx.strokeStyle=vals[i]==null?'#94a3b8':ink; ctx.lineWidth=2.5; ctx.setLineDash(vals[i]==null?[4,3]:[]); ctx.beginPath(); ctx.moveTo(cx-w*.42,ty); ctx.lineTo(cx+w*.42,ty); ctx.stroke();
+        if(vals[i]==null) return; const d=vals[i]-t, top=Math.min(ty,y.getPixelForValue(vals[i])); ctx.textAlign='center'; ctx.textBaseline='bottom';
+        ctx.fillStyle=ok[i]?'#059669':'#e11d48'; ctx.font=(w<52?'700 10.5px':'700 12px')+' Inter,"Noto Sans JP",sans-serif'; ctx.fillText((d>=0?'+':'−')+f(Math.abs(d)).replace('¥','').replace('h',''),cx,top-5);
+        ctx.fillStyle=ink; ctx.font=(w<52?'800 11px':'800 13.5px')+' Inter,"Noto Sans JP",sans-serif'; ctx.fillText(f(vals[i]),cx,top-18); });
+      ctx.restore(); }}]}; }
 function vSales(C){
   const key=UI.scope, s=C.sales[key], e=Math.max(C.elapsed,1), r=s.rows[e-1];
   const seg=`<div class="seg">${[['all','全体'],['A','グループA'],['B','グループB']].map(([k,l])=>`<button class="${key===k?'on':''}" data-scope="${k}">${l}</button>`).join('')}</div>`;
@@ -1378,8 +1391,12 @@ function vSales(C){
     <td>${x.Q!=null?fH(x.Q,true):''}</td><td>${x.R!=null&&!fut?(x.R>=0?'+':'')+fH(x.R):''}</td></tr>`; };
   s.rows.forEach((x,mi)=>{ h+=line(MONTHS[mi]+'度',x); if(mi===5) h+=line('上期合計',s.h1,'sum'); });
   h+=line('下期合計',s.h2,'sum')+line('年間合計',s.tot,'sum')+'</tbody></table></div>';
-  h+=`<div class="grid g2" style="margin-top:16px"><div class="card"><h3>売上の内訳</h3><div class="chartc">${chart('cS1',{data:{labels:MONTHS,datasets:[{type:'bar',label:'設計売上',data:s.rows.map(x=>x.D/1e4),backgroundColor:'#5b5bf0',borderRadius:5,stack:'a'},{type:'bar',label:'SC売上',data:s.rows.map(x=>x.E/1e4),backgroundColor:'#22c3e6',borderRadius:5,stack:'a'},{type:'line',label:'目標売上',data:s.rows.map(x=>x.G/1e4),borderColor:'#94a3b8',borderDash:[4,4],pointRadius:0}]},options:{maintainAspectRatio:false,plugins:{barVal:{digits:0},legend:{labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}},y:{stacked:true,ticks:{callback:v=>v+'万'}}}}})}</div></div>
-    <div class="card"><h3>設計単価と出来高時間</h3><div class="chartc">${chart('cS2',{data:{labels:MONTHS,datasets:[{type:'bar',label:'設計出来高h',data:s.rows.map(x=>x.J||null),backgroundColor:'rgba(91,91,240,.25)',borderRadius:5,yAxisID:'y2'},{type:'line',label:'設計単価',data:s.rows.map(x=>x.I||null),borderColor:'#f43f5e',tension:.3,pointRadius:4},{type:'line',label:'目標単価',data:s.rows.map(()=>s.tp),borderColor:'#94a3b8',borderDash:[4,4],pointRadius:0}]},options:{maintainAspectRatio:false,plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}},y:{min:3000,ticks:{callback:v=>'¥'+v.toLocaleString()}},y2:{position:'right',grid:{display:false}}}}})}</div></div></div>`;
+  const live=s.rows.map((x,i)=>i<C.elapsed?x:null), dAll=sum(s.rows.map(x=>x.days))||1;
+  h+=`<div class="grid" style="margin-top:16px"><div class="card"><h3>売上の内訳<span class="t2">万円</span></h3><div class="chartc">${chart('cS1',{data:{labels:MONTHS,datasets:[{type:'bar',label:'設計売上',data:live.map(x=>x?x.D/1e4:null),backgroundColor:'#5b5bf0',borderRadius:5,stack:'a'},{type:'bar',label:'SC売上',data:live.map(x=>x?x.E/1e4:null),backgroundColor:'#22c3e6',borderRadius:5,stack:'a'},{type:'line',label:'目標売上',data:s.rows.map(x=>x.G/1e4),borderColor:'#94a3b8',borderDash:[4,4],pointRadius:0}]},options:{maintainAspectRatio:false,plugins:{barVal:{digits:0},legend:{labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}},y:{stacked:true,ticks:{callback:v=>v+'万'}}}}})}</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>月別の設計単価<span class="t2">目標 ${yen(s.tp)}</span></h3>${VSLEG}<div class="chartc">${chart('cS2',vsTarget(live.map(x=>x&&x.I||null),s.rows.map(()=>s.tp),v=>'¥'+Math.round(v).toLocaleString()))}</div></div>
+    <div class="card"><h3>月別の設計出来高時間<span class="t2">目標は出勤日数で月割り（年間 ${Math.round(s.tgtHours||0).toLocaleString()}h）</span></h3>${VSLEG}<div class="chartc">${chart('cS3',vsTarget(live.map(x=>x&&x.J||null),s.rows.map(x=>(s.tgtHours||0)*x.days/dAll),v=>Math.round(v).toLocaleString()+'h'))}</div></div></div>`;
   // 客先別単価
   const design=S.customers.filter(c=>c.kind!=='sc');
   h+=`<div class="sec">客先別の時間単価 <span class="t2">${key==='all'?'全体':'グループ'+key}・実質計÷出来高</span></div><div class="card" style="padding:6px 8px"><table class="t"><thead><tr><th class="l">客先</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}<th>44期</th></tr></thead><tbody>`;
@@ -1701,19 +1718,21 @@ function vHist(C){
   ${R.map((x,p)=>`<tr class="${p===4?'sum':''}"><td class="l"><b>${plbl(p)}</b></td><td>${p<4?`<span style="display:inline-block;width:80px">${inp(`hh:${p}`,()=>H.heads[p],v=>H.heads[p]=v,{sm:true})}</span>`:fD(x.heads,2)}</td><td>${yen(x.sales)}${p===4?dchip(x.sales,last.sales):''}</td><td>${yen(x.ps)}</td><td>${fH(x.dk)}${p===4?dchip(x.dk,last.dk):''}</td><td>${fH(x.pd)}</td><td><b>${yen(x.unit)}</b>${p===4?dchip(x.unit,last.unit):''}</td><td>${fH(x.gen)}</td><td>${fH(x.pg)}</td><td>${fH(x.total)}</td></tr>`).join('')}
   </tbody></table></div><div class="note" style="padding:6px 12px 10px">％は43期との比較${mode==='year'&&C.elapsed<12?'（44期は途中までの実績なので、比べるときは「同じ期間」に切り替えてください）':''}。時間単価＝売上÷出来高時間。</div></div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h3>期別の売上と時間単価<span class="t2">${mode==='year'?'年間':'9月〜'+MONTHS[e-1]}</span></h3><div class="chartc">${chart('cH1',{data:{labels:P,datasets:[{type:'bar',label:'売上（万円）',data:R.map(x=>x.sales/1e4),backgroundColor:COL,borderRadius:6,order:2},{type:'line',label:'時間単価',yAxisID:'y2',data:R.map(x=>x.unit),borderColor:'#f43f5e',backgroundColor:'#f43f5e',tension:.3,pointRadius:4,order:1}]},options:{maintainAspectRatio:false,plugins:{barVal:{digits:0},legend:{labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}},y:{min:0,ticks:{callback:v=>v.toLocaleString()+'万'}},y2:{position:'right',grid:{display:false},ticks:{callback:v=>'¥'+v.toLocaleString()}}}}})}</div></div>
+    ${[['cH1','期別の売上',R.map(x=>x.sales/1e4),{digits:0,suf:'万',size:14},v=>v.toLocaleString()+'万'],['cH1u','期別の時間単価',R.map(x=>x.unit),{digits:0,pre:'¥',size:14},v=>'¥'+v.toLocaleString()]].map(([id,t,data,bv,tick])=>`<div class="card"><h3>${t}<span class="t2">${mode==='year'?'年間':'9月〜'+MONTHS[e-1]}${id==='cH1u'?'・売上÷出来高時間':''}</span></h3><div class="chartc">${chart(id,{type:'bar',data:{labels:P,datasets:[{label:t,data,backgroundColor:COL,borderRadius:6,maxBarThickness:84}]},options:{maintainAspectRatio:false,layout:{padding:{top:20}},plugins:{barVal:bv,legend:{display:false},tooltip:{callbacks:{label:c=>id==='cH1u'?'¥'+Math.round(c.parsed.y).toLocaleString():Math.round(c.parsed.y).toLocaleString()+'万円'}}},scales:{x:{grid:{display:false},ticks:{font:{size:13,weight:700}}},y:{min:0,ticks:{callback:tick}}}}})}</div></div>`).join('')}
+  </div><div style="margin-top:16px">
     <div class="card"><h3>期別の時間<span class="t2">${mode==='year'?'年間':'9月〜'+MONTHS[e-1]}</span></h3><div class="chartc">${chart('cH2',{type:'bar',data:{labels:P,datasets:[{label:'出来高時間',data:R.map(x=>x.dk),backgroundColor:'#5b5bf0',borderRadius:5},{label:'一般時間',data:R.map(x=>x.gen),backgroundColor:'#22c3e6',borderRadius:5},{label:'総労働時間',data:R.map(x=>x.total),backgroundColor:'#cbd5e1',borderRadius:5}]},options:{maintainAspectRatio:false,plugins:{barVal:{digits:0},legend:{labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}}}}})}</div></div></div>`;
   // 月別
   const METS=[['sales','売上'],['unit','時間単価'],['dk','出来高時間'],['gen','一般時間'],['total','総労働時間']];
   const fmtM=v=>met==='sales'||met==='unit'?'¥'+Math.round(v).toLocaleString():fH(v)+'h';
-  h+=`<div class="sec">月別の比較 <span class="t2">40期〜44期を重ねて表示</span><span class="sp"></span><span class="seg">${METS.map(([k,l])=>`<button class="${met===k?'on':''}" data-ui="hmet=${k}">${l}</button>`).join('')}</span></div>
-  <div class="card"><div class="chartc">${chart('cH3',{type:'line',data:{labels:MONTHS,datasets:P.map((p,pi)=>({label:p,data:arr(met,pi).map(v=>v==null?null:(met==='sales'?v/1e4:v)),borderColor:COL[pi],backgroundColor:COL[pi],borderWidth:pi===4?3.2:1.8,pointRadius:pi===4?4:2,tension:.3,spanGaps:false}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${met==='sales'?Math.round(c.parsed.y).toLocaleString()+'万円':fmtM(c.parsed.y)}`}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>met==='sales'?v.toLocaleString()+'万':met==='unit'?'¥'+v.toLocaleString():v}}}},plugins:[cmBand(UI.cm)]})}</div>
+  h+=`<div class="sec">月別の比較 <span class="t2">40期〜44期を重ねて表示</span></div>
+  <div class="hsw"><b>表示する項目を選ぶ</b>${METS.map(([k,l])=>`<button class="${met===k?'on':''}" data-ui="hmet=${k}">${met===k?'✓ ':''}${l}</button>`).join('')}</div>
+  <div class="card"><h3>月別の${METS.find(x=>x[0]===met)[1]}<span class="t2">${met==='sales'?'万円':met==='unit'?'円／h':'h'}</span></h3><div class="chartc">${chart('cH3',{type:'line',data:{labels:MONTHS,datasets:P.map((p,pi)=>({label:p,data:arr(met,pi).map(v=>v==null?null:(met==='sales'?v/1e4:v)),borderColor:COL[pi],backgroundColor:COL[pi],borderWidth:pi===4?3.2:1.8,pointRadius:pi===4?4:2,tension:.3,spanGaps:false}))},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${met==='sales'?Math.round(c.parsed.y).toLocaleString()+'万円':fmtM(c.parsed.y)}`}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>met==='sales'?v.toLocaleString()+'万':met==='unit'?'¥'+v.toLocaleString():v}}}},plugins:[cmBand(UI.cm)]})}</div>
   <div class="tw" style="margin-top:12px"><table class="t histt"><thead><tr><th class="l">期</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}<th>合計</th></tr></thead><tbody>
   ${P.map((p,pi)=>{ const a=arr(met,pi), tot=met==='unit'?div(sum(arr('sales',pi).map(v=>v||0)),sum(arr('dk',pi).map(v=>v||0))):sum(a.map(v=>v||0));
     return `<tr class="${pi===4?'sum':''}"><td class="l"><b>${p}</b></td>${MONTHS.map((_,mi)=>`<td>${pi<4?inp(`hm:${met}:${pi}:${mi}`,()=>H[met][pi][mi],v=>H[met][pi][mi]=v,{sm:true,yen:met==='sales'||met==='unit'}):(a[mi]==null?'':(met==='sales'||met==='unit'?fY(a[mi]):fH(a[mi])))}</td>`).join('')}<td><b>${met==='sales'||met==='unit'?yen(tot):fH(tot)}</b></td></tr>`; }).join('')}
   </tbody></table></div></div>`;
   // メーカー別
-  const mk44S=MAKER_IDS.map(id=>C.cust[id]?sum(C.cust[id].net.all):null), mk44H=MAKER_IDS.map(id=>C.cust[id]?sum(C.cust[id].h.all):null);
+  const mk44S=MAKER_IDS.map(id=>C.cust[id]?sum(C.cust[id].net.all.slice(0,e)):null), mk44H=MAKER_IDS.map(id=>C.cust[id]?sum(C.cust[id].h.all.slice(0,e)):null);
   const mkS=pi=>pi<4?H.makerSales[pi].map(v=>isBlank(v)?null:N(v)):mk44S;
   const mkU=pi=>pi<4?H.makerUnit[pi].map(v=>isBlank(v)?null:N(v)):mk44S.map((s,j)=>div(s,mk44H[j]));
   h+=`<div class="sec">客先（メーカー）別 <span class="t2">年間の売上と単価（44期は${MONTHS[0]}〜${MONTHS[e-1]}の実績）</span></div>
