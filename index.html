@@ -482,7 +482,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v80</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v81</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -695,7 +695,7 @@ function calc(){
     C.sales[key]={rows,h1:half(0,6),h2:half(6,12),tot:half(0,12),target:target[key],tp,tgtDesign,tgtHours:div(tgtDesign,tp),scPlan,sc};
   }
   // 経過月数（5.シミュレーション C13：グループA売上実績が入っている月数）
-  const flags=C.sales.A.rows.map(r=>r.F!==0?1:0); const z=flags.indexOf(0); C.elapsed = z<0?12:z;
+  const flags=C.sales.A.rows.map(r=>r.F>0||r.J>0?1:0); /* 経費・外注費だけ先に入力した月は経過月に数えない */ const z=flags.indexOf(0); C.elapsed = z<0?12:z;
   C.remain=12-C.elapsed; C.remainDays=sum(days.filter((_,i)=>i>=C.elapsed));
   for(const key of ['all','A','B']){ const s=C.sales[key]; s.over=sum(s.rows.slice(0,C.elapsed).map(r=>r.H)); s.overH=div(s.over,s.tp); }
   // ---- 残月パラメータ
