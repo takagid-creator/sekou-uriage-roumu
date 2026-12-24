@@ -89,6 +89,7 @@ main{display:flex;flex-direction:column;min-width:0;height:100vh}
 .card h3 .t2{font-weight:500;color:var(--mute);font-size:12px}
 .card h3 .r{margin-left:auto;font-weight:500}
 .sec{margin:26px 0 10px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:10px}
+.rowhv tbody tr:hover td{background:#d6efff}.rowhv tbody tr:hover td:first-child{box-shadow:inset 4px 0 0 #0284c7}[data-theme="dark"] .rowhv tbody tr:hover td{background:#17384f}
 .hmu{font-size:12.5px;font-weight:600;color:var(--ink2);text-align:right;padding:0 4px 2px}
 .hro{display:block;padding:3px 0;color:var(--ink);white-space:nowrap}
 table.t.hm td{font-size:14.5px}table.t.hm.y td{font-size:14px;padding:9px 4px}table.t.hm th{font-size:13.5px;font-weight:700;color:var(--ink)}table.t.hm td{padding:9px 5px;font-weight:600;color:var(--ink)}table.t.hm td.l b{font-size:15.5px}table.t.hm td.tot{font-size:15.5px;font-weight:800;border-left:2px solid var(--line2)}table.t.hm tbody tr:nth-child(even) td{background:var(--bg)}table.t.hm tr.sum td{background:var(--accs)!important;font-weight:800}table.t.hm .fi{font-size:13px}
@@ -190,6 +191,8 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .vsb{height:11px;border-radius:6px;background:var(--line);overflow:hidden}
 .vsb i{display:block;height:100%;border-radius:6px;transition:width .6s}
 .vsb i.tg{background:repeating-linear-gradient(45deg,#94a3b8 0 4px,#cbd5e1 4px 8px)}
+.vsg{height:14px}.vsgt{position:relative;height:14px;z-index:1}.vsgt u{position:absolute;top:-21px;bottom:-26px;box-sizing:border-box;min-width:3px;border-left:2px solid;border-right:2px solid;text-decoration:none}.vsgt u:after{content:"";position:absolute;left:0;right:0;top:27px;border-top:2.5px solid}.vsgt em{position:absolute;top:50%;transform:translateY(-50%);margin-right:8px;font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap}
+.vsg.up{color:var(--ok)}.vsg.dn{color:var(--ng)}.vs.dk .vsg.up{color:#6ee7b7}.vs.dk .vsg.dn{color:#fda4af}
 .vsd{font-size:12px;font-weight:700;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
 .vsd b{font-size:19px;font-variant-numeric:tabular-nums}.vsd small{font-weight:600;color:var(--mute);margin-left:auto}
 .vsd.up{color:var(--ok)}.vsd.dn{color:var(--ng)}
@@ -344,7 +347,7 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .card h3.dbh{margin-bottom:14px;gap:12px}.dbh b{font-size:23px;font-weight:800;letter-spacing:.01em;line-height:1.2;white-space:nowrap}.card h3.dbh .t2{font-size:14px;font-weight:600}.card h3.dbh.A b{color:#2563eb}.card h3.dbh.B b{color:#c2570c}
 .hero .lab.dbh{display:flex;align-items:center;gap:14px;letter-spacing:0;color:#fff}.hero .lab.dbh b{font-size:26px}.hero .lab.dbh span{font-size:14px;color:#c9d0ff}
 [data-theme="dark"] .dbt.y b{color:#b4b5ff}[data-theme="dark"] .dbt.c b{color:#5eead4}[data-theme="dark"] .dbt.m b{color:#fcd34d}[data-theme="dark"] .card h3.dbh.A b{color:#7db2ff}[data-theme="dark"] .card h3.dbh.B b{color:#fdba74}
-.dbrow{display:flex;align-items:center;gap:14px}.dbv{font-size:21px;font-weight:800;letter-spacing:-.01em}.dbv.big{font-size:27px}
+.dbrow{display:flex;align-items:center;gap:14px}.dbv{font-size:27px;font-weight:800;letter-spacing:-.01em;line-height:1.25}.dbv.big{font-size:27px}
 .dbs{font-size:12.5px;color:var(--mute);margin-top:2px}.dbs b{color:var(--ink)}
 .dbm{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);gap:8px}.dbm>div{background:var(--bg);border-radius:10px;padding:7px 10px;min-width:0}
 .dbm small{display:block;font-size:12.5px;color:var(--mute);font-weight:700}.dbm b{display:block;font-size:15px;font-weight:800;white-space:nowrap}.dbm em{display:block;font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -505,7 +508,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v86</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v87</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1087,7 +1090,7 @@ function vDash(C,A){
   const cumUnit=div(sum(sa.rows.slice(0,e).map(x=>x.D)),sum(sa.rows.slice(0,e).map(x=>x.J)))||0;
   const cm=UI.cm, cr=sa.rows[cm];
   const vsBars=(act,tg,col,dk)=>{ const mx=Math.max(act,tg,1), d=act-tg;
-    return `<div class="vs ${dk?'dk':''}"><div class="vsr"><span>実績</span><div class="vsb"><i style="width:${act/mx*100}%;background:${col}"></i></div><b>${yen(act)}</b></div><div class="vsr"><span>目標<small>${MONTHS[0]}〜${MONTHS[Math.max(C.elapsed,1)-1]}度</small></span><div class="vsb"><i class="tg" style="width:${tg/mx*100}%"></i></div><b>${yen(tg)}</b></div><div class="vsd ${d>=0?'up':'dn'}">${d>=0?'▲ 目標に対して超過':'▼ 目標に対して不足'}<b>${yen(Math.abs(d))}</b><small>達成 ${fP(div(act,tg))}</small></div></div>`; };
+    return `<div class="vs ${dk?'dk':''}"><div class="vsr"><span>実績</span><div class="vsb"><i style="width:${act/mx*100}%;background:${col}"></i></div><b>${yen(act)}</b></div><div class="vsr vsg ${d>=0?'up':'dn'}"><span></span><div class="vsgt"><u style="left:${Math.min(act,tg)/mx*100}%;width:${Math.abs(d)/mx*100}%"></u><em style="right:${100-Math.min(act,tg)/mx*100}%">差 ${d>=0?'+':'−'}${yen(Math.abs(d))}</em></div><b></b></div><div class="vsr"><span>目標<small>${MONTHS[0]}〜${MONTHS[Math.max(C.elapsed,1)-1]}度</small></span><div class="vsb"><i class="tg" style="width:${tg/mx*100}%"></i></div><b>${yen(tg)}</b></div><div class="vsd ${d>=0?'up':'dn'}">${d>=0?'▲ 目標に対して超過':'▼ 目標に対して不足'}<b>${yen(Math.abs(d))}</b><small>達成 ${fP(div(act,tg))}</small></div></div>`; };
   const dbT=(t,c,sub)=>`<div class="dbt ${c}"><b>${t}</b><em>${sub}</em></div>`, cap=t=>`<div class="dbcap">${t}</div>`;
   const dbM=(x,extra)=>`<div class="dbm"><div><small>売上</small><b class="num">${yen(x.F)}</b><em>目標 ${yen(x.G)}</em><em>差 <span class="${x.H>=0?'up':'dn'}">${x.H>=0?'+':'−'}${yen(Math.abs(x.H)).replace('-','')}</span></em></div><div><small>設計単価</small><b class="num">${x.I?yen(x.I):'—'}</b><em>${x.J?fH(x.J)+'h':''}</em></div>${extra.map(([l,v,sub])=>`<div><small>${l}</small><b class="num">${v}</b><em>${sub||''}</em></div>`).join('')}</div>`;
   const grpCard=k=>{ const s=C.sales[k], rr=s.rows[e-1], act=sum(s.rows.slice(0,e).map(x=>x.F)), col=k==='A'?['#3b82f6','#22c3e6']:['#f59e0b','#f43f5e'];
@@ -1271,7 +1274,7 @@ function vProj(C){
   const dups=[]; for(const c of S.customers){ const g={}; c.rows.forEach(r=>{ if(r.no) (g[r.no] ||= []).push(r); }); for(const no in g) if(g[no].length>1) dups.push({c,no,rs:g[no]}); }
   const vis=dups.filter(d=>UI.cust==='all'||d.c.id===UI.cust);
   if(vis.length&&!UI.price){
-    h+=`<div class="sec">同一案件（受注No重複）の合算 <span class="t2">複数人で担当している案件をまとめて表示</span></div><div class="card" style="padding:6px 8px"><table class="t"><thead><tr><th class="l">物件</th><th class="l">担当</th><th>${MONTHS[cm]}度 出来高</th><th>${MONTHS[cm]}度 実質計</th><th>44期 出来高</th><th>44期 実質計</th><th>単価</th></tr></thead><tbody>`;
+    h+=`<div class="sec">同一案件（受注No重複）の合算 <span class="t2">複数人で担当している案件をまとめて表示</span></div><div class="card" style="padding:6px 8px"><table class="t rowhv"><thead><tr><th class="l">物件</th><th class="l">担当</th><th>${MONTHS[cm]}度 出来高</th><th>${MONTHS[cm]}度 実質計</th><th>44期 出来高</th><th>44期 実質計</th><th>単価</th></tr></thead><tbody>`;
     for(const d of vis){ const th=sum(d.rs.map(r=>rowTotals(r).h)), tn=sum(d.rs.map(r=>rowTotals(r).net)), ch=sum(d.rs.map(r=>N(r.m[cm][0]))), cn=sum(d.rs.map(r=>rowNet(r,cm)));
       h+=`<tr><td class="l">${cuBadge(d.c.id)} <b>${esc(d.rs.find(r=>r.name)?.name||'')}</b> <span class="pno">${esc(d.no)}</span></td><td class="l">${d.rs.map(r=>`<span class="who" style="margin-right:6px">${avatar(r.tanto)}${esc(r.tanto)}</span>`).join('')}</td><td>${fH(ch,true)}</td><td>${cn?yen(cn):'—'}</td><td>${fH(th,true)}</td><td><b>${yen(tn)}</b></td><td>${upChip(div(tn,th),tp)}</td></tr>`; }
     h+='</tbody></table></div>';
@@ -2175,7 +2178,7 @@ function vReport(C){
   return `<div class="toolbar noprint" style="flex-wrap:wrap"><span class="note">上の月切り替えで対象月を変えられます。画面の内容がそのままPDF（区分ごとにA4横2枚：1枚目＝集計表、2枚目＝考察）になります。</span><span class="sp"></span>
     <span class="seg">${['all','A','B'].map(k=>`<button class="${key===k?'on':''}" data-ui="repScope=${k}">${PDF_SC[k][0]}</button>`).join('')}</span>
     <div class="pdfbtns" style="margin-left:10px"><span>PDF</span><button class="btn" data-pdf="${key}">この区分</button><button class="btn pri" data-pdf="all,A,B">${ic('print',15)}3枚まとめて</button></div></div>
-  <div class="repwrap">${pdfPage(key,C)}</div><div class="repwrap" style="margin-top:18px">${pdfPage2(key,C)}</div>`;
+  <div class="repwrap big">${pdfPage(key,C)}</div><div class="repwrap big" style="margin-top:18px">${pdfPage2(key,C)}</div>`;
 }
 
 /* =========================================================
