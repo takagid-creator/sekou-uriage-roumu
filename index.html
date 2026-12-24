@@ -307,7 +307,7 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .pdfp .lab .p2n span{font-size:9px;color:#475569}.pdfp .p2y{font-size:8.8px;color:#475569;background:#f8fafc;border-radius:6px;padding:3px 6px;margin-bottom:4px}.pdfp .p2x{font-size:9.3px;line-height:1.5;color:#1e293b}.pdfp .p2w{font-size:8.8px;color:#64748b;margin-top:3px;line-height:1.45}
 .pdfp .p2stack{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pdfp .p2cause{border-color:#fda4af;background:#fff8f8}.pdfp .p2cause .p2h{border-left-color:#e11d48;margin-bottom:3px}
-.pdfp .ctxt{font-size:9px;line-height:1.29;color:#1e293b;white-space:pre-wrap;border-radius:5px;outline:none}#zmov .ctxt{cursor:text}#zmov .ctxt:hover{background:#fff1f2}#zmov .ctxt:focus{background:#fff;box-shadow:0 0 0 2px #fb7185}.repwrap .creset{display:none}
+.pdfp .ctxt{font-size:9px;line-height:1.29;color:#1e293b;white-space:pre-wrap;border-radius:5px;outline:none}.pdfp .ctxt .ctot{font-size:11.5px;font-weight:800;color:#0f172a}#zmov .ctxt{cursor:text}#zmov .ctxt:hover{background:#fff1f2}#zmov .ctxt:focus{background:#fff;box-shadow:0 0 0 2px #fb7185}.repwrap .creset{display:none}
 .pdfp .creset{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;font-size:8.5px;padding:1px 7px;cursor:pointer;color:#475569}
 .pdfp.p2.hasc{gap:6px}.pdfp.p2.hasc .p2c{padding-top:5px;padding-bottom:5px}.pdfp.p2.hasc .p2c ul{line-height:1.42}.pdfp.p2.hasc .p2t td{padding-top:1.3px;padding-bottom:1.3px}.pdfp.p2.hasc .lab .p2n b{font-size:16px}.pdfp.p2.hasc .p2y{margin-bottom:2px;padding:2px 6px}.pdfp.p2.hasc .p2x{line-height:1.35}
 .pdfp.p2.hasc .p2w{display:none}.pdfp.p2.hasc .lab .p2t td{padding-top:.8px;padding-bottom:.8px}.pdfp.p2.hasc .lab .p2n b{font-size:15px}.pdfp.p2.hasc .p2cause .p2h{margin-bottom:1px}
@@ -482,7 +482,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v79</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v80</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1817,7 +1817,7 @@ function causeAuto(key,C,D){
     F.push({n:'一般時間の多さ',v:x.v,l:who?[x.t,`　・超過が大きい人：${who}`]:[x.t]}); }
   if(r.R>0){ const x=byH('前月の繰越',r.Q-r.R,'当月',r.Q,r.R); F.push({n:'繰越時間の多さ',v:x.v,l:[x.t]}); }
   // 出来高時間の少なさは一般時間の多さと結果的に同じ内容のため、番号・合計には入れず一般時間の直後に※で添える
-  const jn=mH<0?`　※目標 ${h2(Jt)}h に対して ${h2(r.J)}h（−${h2(rh(Jt)-rh(r.J))}h）`:'';
+  const jn=mH<0?`　※出来高時間：目標 ${h2(Jt)}h に対して ${h2(r.J)}h（−${h2(rh(Jt)-rh(r.J))}h）`:'';
   if(jn){ const g=F.find(f=>f.n==='一般時間の多さ'); if(g) g.l.push(jn); }
   F.forEach((f,i)=>L.push(`${'①②③④'[i]} ${f.n}　−${man(f.v)}`,...f.l));
   if(F.length) L.push(`合計　−${man(sum(F.map(f=>f.v)))}　※推定のため、不足額とは一致しません`);
@@ -1830,7 +1830,7 @@ function causeBox(key,C,D){
   if(D.cm>=D.e||!(r.H<=-CAUSE_GAP)) return '';
   const id=D.cm+':'+key, saved=(S.settings.cause||{})[id], txt=saved!=null?saved:causeAuto(key,C,D);
   return `<div class="p2c p2cause"><div class="p2h">売上が ¥${Math.round(-r.H).toLocaleString()} 下回った原因<span class="t">${saved!=null?'編集済み':'自動推定'}・クリックで拡大すると書き換えできます</span>${saved!=null?`<button class="creset noprint" data-html2canvas-ignore data-causereset="${id}">自動の文に戻す</button>`:''}</div>
-    <div class="ctxt" spellcheck="false" data-cause="${id}">${esc(txt.replace(/\n+$/,''))}\n\n\n</div></div>`;
+    <div class="ctxt" spellcheck="false" data-cause="${id}">${esc(txt.replace(/\n+$/,'')).replace(/^(合計[^\n※（]*?円)/m,'<b class="ctot">$1</b>')}\n\n\n</div></div>`;
 }
 if(!window._cause){ window._cause=true;
   const commit=el=>{ const id=el.dataset.cause, v=el.innerText.replace(/\n+$/,''); if(v===el.dataset.orig) return; snapshot(); (S.settings.cause ||= {})[id]=v; el.dataset.orig=v; save(); toast('原因を保存しました'); };
