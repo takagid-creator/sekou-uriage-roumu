@@ -191,8 +191,6 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .vsb{height:11px;border-radius:6px;background:var(--line);overflow:hidden}
 .vsb i{display:block;height:100%;border-radius:6px;transition:width .6s}
 .vsb i.tg{background:repeating-linear-gradient(45deg,#94a3b8 0 4px,#cbd5e1 4px 8px)}
-.vsg{height:14px}.vsgt{position:relative;height:14px;z-index:1}.vsgt u{position:absolute;top:-21px;bottom:-26px;box-sizing:border-box;min-width:3px;border-left:2px solid;border-right:2px solid;text-decoration:none}.vsgt u:after{content:"";position:absolute;left:0;right:0;top:27px;border-top:2.5px solid}.vsgt em{position:absolute;top:50%;transform:translateY(-50%);margin-right:8px;font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap}
-.vsg.up{color:var(--ok)}.vsg.dn{color:var(--ng)}.vs.dk .vsg.up{color:#6ee7b7}.vs.dk .vsg.dn{color:#fda4af}
 .vsd{font-size:12px;font-weight:700;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
 .vsd b{font-size:19px;font-variant-numeric:tabular-nums}.vsd small{font-weight:600;color:var(--mute);margin-left:auto}
 .vsd.up{color:var(--ok)}.vsd.dn{color:var(--ng)}
@@ -510,7 +508,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v89</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v90</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1092,7 +1090,7 @@ function vDash(C,A){
   const cumUnit=div(sum(sa.rows.slice(0,e).map(x=>x.D)),sum(sa.rows.slice(0,e).map(x=>x.J)))||0;
   const cm=UI.cm, cr=sa.rows[cm];
   const vsBars=(act,tg,col,dk)=>{ const mx=Math.max(act,tg,1), d=act-tg;
-    return `<div class="vs ${dk?'dk':''}"><div class="vsr"><span>実績</span><div class="vsb"><i style="width:${act/mx*100}%;background:${col}"></i></div><b>${yen(act)}</b></div><div class="vsr vsg ${d>=0?'up':'dn'}"><span></span><div class="vsgt"><u style="left:${Math.min(act,tg)/mx*100}%;width:${Math.abs(d)/mx*100}%"></u><em style="right:${100-Math.min(act,tg)/mx*100}%">差 ${d>=0?'+':'−'}${yen(Math.abs(d))}</em></div><b></b></div><div class="vsr"><span>目標<small>${MONTHS[0]}〜${MONTHS[Math.max(C.elapsed,1)-1]}度</small></span><div class="vsb"><i class="tg" style="width:${tg/mx*100}%"></i></div><b>${yen(tg)}</b></div><div class="vsd ${d>=0?'up':'dn'}">${d>=0?'▲ 目標に対して超過':'▼ 目標に対して不足'}<b>${yen(Math.abs(d))}</b><small>達成 ${fP(div(act,tg))}</small></div></div>`; };
+    return `<div class="vs ${dk?'dk':''}"><div class="vsr"><span>実績</span><div class="vsb"><i style="width:${act/mx*100}%;background:${col}"></i></div><b>${yen(act)}</b></div><div class="vsr"><span>目標<small>${MONTHS[0]}〜${MONTHS[Math.max(C.elapsed,1)-1]}度</small></span><div class="vsb"><i class="tg" style="width:${tg/mx*100}%"></i></div><b>${yen(tg)}</b></div><div class="vsd ${d>=0?'up':'dn'}">${d>=0?'▲ 目標に対して超過':'▼ 目標に対して不足'}<b>${yen(Math.abs(d))}</b><small>達成 ${fP(div(act,tg))}</small></div></div>`; };
   const dbT=(t,c,sub)=>`<div class="dbt ${c}"><b>${t}</b><em>${sub}</em></div>`, cap=t=>`<div class="dbcap">${t}</div>`;
   const dbM=(x,extra)=>`<div class="dbm"><div><small>売上</small><b class="num">${yen(x.F)}</b><em>目標 ${yen(x.G)}</em><em>差 <span class="${x.H>=0?'up':'dn'}">${x.H>=0?'+':'−'}${yen(Math.abs(x.H)).replace('-','')}</span></em></div><div><small>設計単価</small><b class="num">${x.I?yen(x.I):'—'}</b><em>${x.J?fH(x.J)+'h':''}</em></div>${extra.map(([l,v,sub])=>`<div><small>${l}</small><b class="num">${v}</b><em>${sub||''}</em></div>`).join('')}</div>`;
   const grpCard=k=>{ const s=C.sales[k], rr=s.rows[e-1], act=sum(s.rows.slice(0,e).map(x=>x.F)), col=k==='A'?['#3b82f6','#22c3e6']:['#f59e0b','#f43f5e'];
