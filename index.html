@@ -508,7 +508,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v90</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v91</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -851,7 +851,7 @@ const PAGES=[
   {id:'proj',name:'案件',ic:'proj',sub:'客先別の案件と出来高・請求'},
   {h:'分析'},
   {id:'sales',name:'売上分析',ic:'sales',sub:'月別の売上・単価・達成率（2-1 売上集計表）'},
-  {id:'labor',name:'労務・残業',ic:'labor',sub:'残業ヒートマップと時間の内訳'},
+  {id:'labor',name:'労務・残業・一般',ic:'labor',sub:'残業ヒートマップと時間の内訳'},
   {id:'sc',name:'SC集計',ic:'sc',sub:'洗浄機（SC）の時間と売上'},
   {id:'gai',name:'外注費',ic:'gai',sub:'外注費（山口設計）まとめ（6.外注費まとめ）'},
   {id:'hist',name:'過去期比較',ic:'hist',sub:'40期〜44期の売上・単価・時間（2-2 売上分析）'},
@@ -1414,7 +1414,7 @@ function vSales(C){
 }
 
 /* =========================================================
-   労務・残業
+   労務・残業・一般
    ========================================================= */
 function heatColor(v){ if(!v) return ['var(--bg2)','var(--faint)']; if(v>=60) return ['#f43f5e','#fff']; if(v>=45) return ['#fb923c','#fff']; if(v>=35) return ['rgba(245,158,11,.30)','var(--ink)']; if(v>=20) return ['rgba(91,91,240,.22)','var(--ink)']; return ['rgba(91,91,240,.10)','var(--ink2)']; }
 /* ---------- 3.労働時間集計 ---------- */
