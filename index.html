@@ -323,6 +323,7 @@ table.gait td{padding:4px 3px}table.gait .fi{min-width:74px}table.gait .cmh{back
 .pdfp.p2.hasc .p2w{display:none}.pdfp.p2.hasc .lab .p2t td{padding-top:.8px;padding-bottom:.8px}.pdfp.p2.hasc .lab .p2n b{font-size:15px}.pdfp.p2.hasc .p2cause .p2h{margin-bottom:1px}
 .pdfp .ot .p2n{flex-direction:row;align-items:baseline;gap:10px}.pdfp .k36{margin-top:4px}
 
+.pdfp.p2.dn .lab:not(.ot) .p2x,.pdfp.p2.dn .lab .p2w{display:none}.pdfp.p2.dn .lab .p2y{font-size:8.4px;white-space:nowrap;letter-spacing:-.35px;padding:2px 3px}.pdfp.p2.dn .lab .p2t td{padding-top:1px;padding-bottom:1px}.pdfp.p2.dn .p2t:not(.k36) td{padding-top:1.5px;padding-bottom:1.5px}.pdfp.p2.dn .p2t:not(.k36) th{padding-top:2px;padding-bottom:2px}
 .pdfp .src{color:#64748b;font-size:.88em}.pdfp .p2t tr.tt td{font-weight:800;background:#f5f7ff}.pdfp .g3t b .pr{display:block;font-size:27px;font-weight:800;line-height:41px;color:#0f172a;letter-spacing:-.6px}.pdfp .g3t b .pr small{font-size:14px;margin:0 3px 0 0;color:#475569}
 .repwrap.big{max-width:1572px}.repwrap .g3w{cursor:zoom-in}
 .pdfp .g3w{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
@@ -509,7 +510,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <body>
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v88</span></small></div></div>
+    <div class="logo"><div class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>施工グループ</b><small>売上・労務管理APP <span style="opacity:.6">v89</span></small></div></div>
     <div id="navs"></div>
     <div class="sidefoot"><div id="saveSt" class="st">● 自動保存</div><div id="saveSub">このPCのブラウザに保存</div></div>
   </aside>
@@ -1812,6 +1813,7 @@ function pdfChart(cv,key,C){
       ctx.restore(); }}]});
 }
 /* ---------- 月次レポート 2枚目（考察） ---------- */
+const PRICE_H=50; // レポートで単価の影響を見る案件は、出来高時間がこの時間を超えるものだけ
 // ms＝対象月の並び（既定は選択中の1か月。グループ会議用は2か月）
 function sumRows(s,ms){ const x=ms.map(i=>s.rows[i]).filter(Boolean); if(!x.length) return null; if(x.length===1) return x[0]; const o={}; for(const k of ['days','D','E','F','G','H','J','R']) o[k]=sum(x.map(r=>N(r[k]))); o.I=o.J?o.D/o.J:null; o.Q=x[x.length-1].Q; return o; }
 function rep2Data(key,C,ms=[UI.cm]){
@@ -1836,11 +1838,11 @@ function rep2Data(key,C,ms=[UI.cm]){
   const ytd={n:month.n,act:{tot:0,dk:0,gen:0,ot:0},tgt:{tot:0,dk:0,gen:0,ot:0}};
   for(let mi=0;mi<=cm;mi++){ const x=lab(mi); for(const k of ['tot','dk','gen','ot']){ ytd.act[k]+=x.act[k]; ytd.tgt[k]+=x.tgt[k]; } }
   // 案件の単価（案件ページと同じ条件：その月度・SC除く・出来高100h以上、高単価¥8,000以上／低単価¥4,999以下）
-  const pj=[]; for(const c of S.customers){ if(c.kind==='sc') continue; for(const r of c.rows){ let h=0,net=0,exp=0; for(const mi of ms){ if(!inP(r.tanto,mi)) continue; h+=N(r.m[mi][0]); net+=rowNet(r,mi); exp+=N(r.m[mi][2]); } if(h<100) continue; pj.push({c,r,h,net,exp,u:Math.round(net/h)}); } }
+  const pj=[]; for(const c of S.customers){ if(c.kind==='sc') continue; for(const r of c.rows){ let h=0,net=0,exp=0; for(const mi of ms){ if(!inP(r.tanto,mi)) continue; h+=N(r.m[mi][0]); net+=rowNet(r,mi); exp+=N(r.m[mi][2]); } if(!(h>PRICE_H)) continue; pj.push({c,r,h,net,exp,u:Math.round(net/h)}); } }
   const hi=pj.filter(x=>x.u>=8000).sort((a,b)=>b.u-a.u), lo=pj.filter(x=>x.u<=4999).sort((a,b)=>a.u-b.u);
   // 年間（9月〜最新月）の高単価・低単価。案件ページの「44期」と同じ合計で、同じ受注Noは1件にまとめる
   const yg={}; for(const c of S.customers){ if(c.kind==='sc') continue; for(const x of c.rows) for(let mi=0;mi<e;mi++){ if(!inP(x.tanto,mi)) continue; const o=yg[c.id+'|'+(x.no||x.name)] ||= {r:x,h:0,net:0}; o.h+=N(x.m[mi][0]); o.net+=rowNet(x,mi); } }
-  const yl=Object.values(yg).filter(o=>o.h>=100).map(o=>({...o,u:Math.round(o.net/o.h)})), hiY=yl.filter(o=>o.u>=8000), loY=yl.filter(o=>o.u<=4999);
+  const yl=Object.values(yg).filter(o=>o.h>PRICE_H).map(o=>({...o,u:Math.round(o.net/o.h)})), hiY=yl.filter(o=>o.u>=8000), loY=yl.filter(o=>o.u<=4999);
   // 個人ごとの9月〜当月累計
   const pyd={}; for(let mi=0;mi<=cm;mi++){ for(const x of lab(mi).per){ const o=pyd[x.m.name]||(pyd[x.m.name]={act:{tot:0,dk:0,gen:0,ot:0},tgt:{tot:0,dk:0,gen:0,ot:0}}); for(const k of ['tot','dk','gen','ot']){ o.act[k]+=x.a[k]; o.tgt[k]+=x.t[k]; } } }
   // 36協定（協定年度は11月度から。overtime[0]=前年度、[1]=今年度）
@@ -1869,7 +1871,7 @@ function causeAuto(key,C,D){
     const tpr=Math.round(tp);
     // 同じ受注Noは1案件として合算し、影響額10万円以上だけ載せる
     const g={}; for(const c of S.customers){ if(c.kind==='sc') continue; for(const x of c.rows) for(const mi of ms){ const h=N(x.m[mi][0]); if(h<=0||!inP(x.tanto,mi)) continue; const o=g[c.id+'|'+(x.no||x.name)] ||= {name:x.name,h:0,net:0,exp:0}; o.h+=h; o.net+=rowNet(x,mi); o.exp+=N(x.m[mi][2]); } }
-    const pj=Object.values(g).map(o=>({...o,u:o.net/o.h})).map(o=>({...o,d:(tpr-Math.round(o.u))*rh(o.h)})).filter(o=>o.d>=100000).sort((a,b)=>b.d-a.d);
+    const pj=Object.values(g).map(o=>({...o,u:o.net/o.h})).map(o=>({...o,d:(tpr-Math.round(o.u))*rh(o.h)})).filter(o=>o.h>PRICE_H&&o.d>=100000).sort((a,b)=>b.d-a.d);
     // ① は低単価案件そのものを要因にする（月の平均単価は結果なので要因にしない）
     const pl=pj.slice(0,8).map(q=>`　・${q.name||'(物件名なし)'}${q.exp>0?'（現場調査あり）':''}　（${yn(tpr)}−${yn(q.u)}）×${h2(q.h)}h＝${en(q.d)}`);
     if(pj.length>8) pl.push(`　・ほか${pj.length-8}件　${en(sum(pj.slice(8).map(q=>q.d)))}`);
@@ -1929,7 +1931,7 @@ function pdfPage2(key,C,G){
     +(lst&&lst.K!=null&&lst.L!=null?B(`達成率は <b>${p1(lst.K)}%</b>。目標達成率 ${p1(lst.L)}% との差は <b>${sg(+p1(lst.K)-+p1(lst.L),a=>a.toFixed(1)+'ポイント')}</b>。`):'')
     +B(cum<s.target?`年間目標 ${y(s.target)} まで、残り <b>${y(R(s.target)-R(cum))}</b>。`:`年間目標 ${y(s.target)} を <b>${sgY(R(cum)-R(s.target))}</b> 上回り、達成済み。`)
     +B(`設計単価は ${us.map(x=>`${MONTHS[x.i]} ${y(x.u)}`).join(' → ')||'—'}。目標 ${y(tp)} 以上は${ge.length?mj(ge):'なし'}、未満は${lt.length?mj(lt):'なし'}。`)
-    +B(`<b>考察：</b>${priceEffect(cum-cumT,D.hiY,D.loY,y,{noSum:true,max:e>8?2:3}).txt}<span class="src">（9月からの合計で100h以上の案件。案件ページの「44期」の値）</span>`);
+    +B(`<b>考察：</b>${priceEffect(cum-cumT,D.hiY,D.loY,y,{noSum:true,max:e>8?2:3}).txt}<span class="src">（9月からの合計で${PRICE_H}hを超える案件。案件ページの「44期」の値）</span>`);
   // ---- 今月
   const mr=ms.map(i=>({i,...s.rows[i]})), add=(k,f)=>mr.map(x=>`${MONTHS[x.i]} ${f(x[k])}`).join('、'), SF=sum(mr.map(x=>R(x.F))), SH=sum(mr.map(x=>R(x.H))), pn=multi?ms.map(i=>MONTHS[i-ms.length]).join('・'):'前月';
   const prF=prev?SF-sum(ms.map(i=>R(s.rows[i-ms.length].F))):null, J2=sum(mr.map(x=>R(x.J*100)/100)), prJ=prev?J2-sum(ms.map(i=>R(s.rows[i-ms.length].J*100)/100)):null;
@@ -1942,9 +1944,10 @@ function pdfPage2(key,C,G){
     :B(`売上は <b>${y(SF)}</b>。目標 ${y(r.G)} との差額は <b>${sgY(SH)}</b>。${prev?`前月より ${sgY(prF)}。`:''}`)
      +B(`設計単価は <b>${y(r.I)}</b>。目標 ${y(tp)} との差は ${sgY(r.I!=null?R(r.I)-R(tp):null)}。${prev&&prev.I&&r.I?`前月より ${sgY(R(r.I)-R(prev.I))}。`:''}`)
      +B(`設計出来高時間は <b>${h2(J2)}h</b>。${prev?`前月より ${sgH2(prJ)}。`:''}`);
-  mo+=B(`<b>考察：</b>売上は目標より<b>${SH>=0?'多く':'少なく'}</b>、${eff}<span class="src">（下の表の案件）</span>`);
+  mo+=B(`<b>考察：</b>売上は目標より<b>${SH>=0?'多く':'少なく'}</b>、${eff}<span class="src">（下の表＝${PRICE_H}hを超える案件）</span>`);
   // ---- 案件
-  const pjT=(arr,cls)=>arr.length?`<table class="p2t"><thead><tr><th class="l">客先</th><th class="l">案件</th>${cls==='n'?'':'<th class="l">担当</th>'}<th>出来高</th><th>実質計</th><th>単価</th><th>目標比</th></tr></thead><tbody>${arr.map(x=>`<tr><td class="l">${esc(CUST_SHORT[x.c.id]||x.c.id)}</td><td class="l nm">${esc(x.r.name||'')}${cls==='n'&&x.exp>0?'（現場調査あり）':''}</td>${cls==='n'?'':`<td class="l">${esc(x.r.tanto||'')}</td>`}<td>${hh(x.h)}h</td><td>${y(x.net)}</td><td class="b ${cls}">${y(x.u)}</td><td>${tp?pc(x.u/tp):'—'}</td></tr>`).join('')}${arr.length>1?`<tr class="tt"><td class="l" colspan="${cls==='n'?2:3}">合計</td><td>${hh(sum(arr.map(x=>x.h)))}h</td><td>${y(sum(arr.map(x=>x.net)))}</td><td></td><td></td></tr>`:''}</tbody></table>`:'<div class="p2e">該当する案件はありません</div>';
+  const cbox=causeBox(key,C,D), PMAX=cbox?4:7; // 表は上限まで。超えた分は「ほか○件」にまとめ、合計には全件を入れる
+  const pjT=(arr,cls)=>arr.length?`<table class="p2t"><thead><tr><th class="l">客先</th><th class="l">案件</th>${cls==='n'?'':'<th class="l">担当</th>'}<th>出来高</th><th>実質計</th><th>単価</th><th>目標比</th></tr></thead><tbody>${(arr.length>PMAX?arr.slice(0,PMAX-1):arr).map(x=>`<tr><td class="l">${esc(CUST_SHORT[x.c.id]||x.c.id)}</td><td class="l nm">${esc(x.r.name||'')}${cls==='n'&&x.exp>0?'（現場調査あり）':''}</td>${cls==='n'?'':`<td class="l">${esc(x.r.tanto||'')}</td>`}<td>${hh(x.h)}h</td><td>${y(x.net)}</td><td class="b ${cls}">${y(x.u)}</td><td>${tp?pc(x.u/tp):'—'}</td></tr>`).join('')}${arr.length>PMAX?(o=>`<tr><td class="l" colspan="${cls==='n'?2:3}">ほか${o.length}件</td><td>${hh(sum(o.map(x=>x.h)))}h</td><td>${y(sum(o.map(x=>x.net)))}</td><td></td><td></td></tr>`)(arr.slice(PMAX-1)):''}${arr.length>1?`<tr class="tt"><td class="l" colspan="${cls==='n'?2:3}">合計</td><td>${hh(sum(arr.map(x=>x.h)))}h</td><td>${y(sum(arr.map(x=>x.net)))}</td><td></td><td></td></tr>`:''}</tbody></table>`:'<div class="p2e">該当する案件はありません</div>';
   // ---- 労務
   const KM={tot:['総労働時間','少ないほど負荷は低いが、出来高確保とのバランスを確認'],dk:['出来高時間（SC含む）',''],gen:['一般時間',''],ot:['残業時間','']};
   const ptab=k=>{ const rows=month.per.map(x=>{ const yd=D.pyd[x.m.name]; return {n:x.m.name,a:x.a[k],t:x.t[k],d:x.a[k]-x.t[k],yd:yd?yd.act[k]-yd.tgt[k]:0}; }).sort((p,q)=>k==='dk'?p.d-q.d:q.d-p.d);
@@ -1963,10 +1966,10 @@ function pdfPage2(key,C,G){
   const ng=D.k36.filter(x=>x.lv!=='ok');
   const k36=`<table class="p2t k36"><thead><tr><th class="l">メンバー</th>${ms.map(i=>`<th>${multi?MONTHS[i]:"当月"}</th>`).join("")}<th>協定年度累計</th><th>45h以上</th><th>2〜6か月平均(最大)</th><th>判定</th></tr></thead><tbody>${D.k36.map(x=>`<tr><td class="l">${esc(x.name)}</td>${x.ots.map(o=>`<td class="${o>=60?'n':o>=45?'w':''}">${hh(o)}h</td>`).join('')}<td class="${x.cum>720?'n':x.cum>360?'w':''}">${hh(x.cum)}h</td><td class="${x.cnt>6?'n':x.cnt>=5?'w':''}">${x.cnt}回</td><td class="${x.avgMax>80?'n':x.avgMax>60?'w':''}">${hh(x.avgMax)}h</td><td><span class="chip2 ${x.lv}">${x.lv==='ok'?'問題なし':x.lv==='wn'?'注意':'超過'}</span></td></tr>`).join('')}</tbody></table>`;
   const otTxt=ng.length?`注意・超過：${ng.map(x=>esc(x.name)).join('、')}。`:'36協定の上限に近い人はいません。';
-  const cbox=causeBox(key,C,D);
-  return `<div class="pdfp p2${cbox?' hasc':''}${multi?' gm2':''}"><div class="ph"><div><div class="pey">${G?'GROUP MEETING':'MONTHLY REPORT'} ・ 考察</div><h1>施工グループ 44期 ${G?G.lab+' グループ会議用レポート':MONTHS[cm]+'度 月次レポート'}　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}　― 考察</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>${G?'2 / 3':'2 / 2'}</div></div>
+  const vis=a=>Math.min(a.length,PMAX), dense=D.month.per.length>=7&&(cbox?vis(D.hi)+vis(D.lo)>=4:Math.max(vis(D.hi),vis(D.lo))>=4);
+  return `<div class="pdfp p2${cbox?' hasc':''}${multi?' gm2':''}${dense?' dn':''}"><div class="ph"><div><div class="pey">${G?'GROUP MEETING':'MONTHLY REPORT'} ・ 考察</div><h1>施工グループ 44期 ${G?G.lab+' グループ会議用レポート':MONTHS[cm]+'度 月次レポート'}　<span>${PDF_SC[key][1]}${MINON?'（最低確保版）':''}　― 考察</span></h1></div><div class="pd">作成日 ${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}<br>${G?'2 / 3':'2 / 2'}</div></div>
   <div class="p2g2"><div class="p2c"><div class="p2h">年間を通しての売上と単価の推移</div><ul>${yr}</ul></div><div class="p2c"><div class="p2h">${ml}の売上と単価${multi?`<span class="t">${tm}の合計</span>`:''}</div><ul>${mo}</ul></div></div>
-  <div class="${cbox?'p2g2 p2mid':'p2g2'}">${cbox?'<div class="p2stack">':''}<div class="p2c"><div class="p2h">高単価案件<span class="t">${ml}${multi?'の合計':''}・出来高100h以上・単価¥8,000以上${multi?'':'（案件ページと同じ条件）'}</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${ml}${multi?'の合計':''}・出来高100h以上・単価¥4,999以下${multi?'':'（案件ページと同じ条件）'}</span></div>${pjT(D.lo,'n')}</div>${cbox?'</div>':''}${cbox}</div>
+  <div class="${cbox?'p2g2 p2mid':'p2g2'}">${cbox?'<div class="p2stack">':''}<div class="p2c"><div class="p2h">高単価案件<span class="t">${ml}${multi?'の合計':''}・出来高${PRICE_H}h超・単価¥8,000以上</span></div>${pjT(D.hi,'p')}</div><div class="p2c"><div class="p2h">低単価案件<span class="t">${ml}${multi?'の合計':''}・出来高${PRICE_H}h超・単価¥4,999以下</span></div>${pjT(D.lo,'n')}</div>${cbox?'</div>':''}${cbox}</div>
   <div class="p2g4">${lcard('tot')}${lcard('dk')}${lcard('gen')}<div class="p2c lab ot"><div class="p2h">残業時間と36協定<span class="chip2 ${month.act.ot<=month.tgt.ot?'ok':'ng'}" title="実績÷目標">目標比 ${pc(div(month.act.ot,month.tgt.ot))}</span></div>
     <div class="p2n"><b>${hh(month.act.ot)}<small>h</small></b><span>目標 ${hh(month.tgt.ot)}h ・ ${sgH(month.act.ot-month.tgt.ot)}</span></div><div class="p2x">${otTxt}</div><div class="p2y">協定年度累計・45h以上の回数は、協定年度（11月度〜翌10月度）の値</div>${k36}</div></div>
   <div class="pft">労務の各カード右上の％（目標比）＝${multi?tm+'の実績÷'+tm+'の目標':'当月実績÷当月目標'}（全員の合計）。表の「差」は${multi?tm+'の実績−目標':'当月実績−当月目標'}、「今期累計差」は9月〜${MONTHS[cm]}度の合計の差。<br>目標：売上・単価・設計出来高は「2-1 売上集計表」の設定、労務時間は1人1か月の目標（シミュレーションの前提）× 在籍人数（${multi?ms.map(i=>MONTHS[i]).join('・')+'の延べ'+month.mn:month.n}人）。36協定：月45h・年360h（原則）、特別条項は月100h未満・2〜6か月平均80h以内・年720h以内・45h超は年6回まで（協定年度は11月度〜翌10月度）。</div></div>`;
